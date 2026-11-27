@@ -1367,10 +1367,10 @@
                                 <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Exemplo Real • Págs. 51–52 — Flip-Flop SET/RESET</span>
                                 <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif">Biestável lógico, com preferência no SET ou no RESET</h3>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 no-print"><button type="button" data-lg-reset="fig5b" class="px-3 py-1.5 rounded-lg border border-paper-border dark:border-night-border font-mono text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Reiniciar</button></div>
+                            <div class="flex flex-wrap items-center gap-2 no-print"><button type="button" id="fig5b-juntos" class="px-3 py-1.5 rounded-lg border border-paper-border dark:border-night-border font-mono text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors">SET + RESET juntos (segure)</button><button type="button" data-lg-reset="fig5b" class="px-3 py-1.5 rounded-lg border border-paper-border dark:border-night-border font-mono text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Reiniciar</button></div>
                         </div>
                         <div class="overflow-x-auto"><svg id="svg-fig5b" viewBox="0 0 860 250" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Biestável lógico, com preferência no SET ou no RESET"></svg></div>
-                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> SET em 1 leva Q a 1; RESET em 1 leva Q a 0; com os dois em 0, Q mantém o estado anterior. Ponha SET e RESET em 1 ao mesmo tempo e compare: o de cima dá preferência ao SET (Q fica 1) e o de baixo ao RESET (Q fica 0). A saída invertida é sempre o contrário de Q; nem todo IED tem essa saída.</figcaption>
+                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> SET e RESET são botões de apertar: valem 1 só enquanto você segura (ou use Enter/Espaço no teclado). SET leva Q a 1; RESET leva Q a 0; solto, Q mantém o estado anterior. Para testar os dois ao mesmo tempo, segure o botão "SET + RESET juntos" e compare: o de cima dá preferência ao SET (Q fica 1) e o de baixo ao RESET (Q fica 0). A saída invertida é sempre o contrário de Q; nem todo IED tem essa saída.</figcaption>
                         
                     </figure>
 
@@ -4408,8 +4408,17 @@
                         if (e.pulso) { definir(d, e.id, 1); agendar(d, 600, () => definir(d, e.id, 0)); }
                         else definir(d, e.id, d.val[e.id] ? 0 : 1);
                     };
-                    g.addEventListener('click', acionar);
-                    g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); acionar(); } });
+                    if (e.push) {
+                        // Botão de apertar: vale 1 só enquanto está pressionado (mouse, toque ou teclado).
+                        const solta = () => definir(d, e.id, 0);
+                        g.addEventListener('pointerdown', ev => { ev.preventDefault(); definir(d, e.id, 1); });
+                        ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(n => g.addEventListener(n, solta));
+                        g.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && !ev.repeat) { ev.preventDefault(); definir(d, e.id, 1); } });
+                        g.addEventListener('keyup', ev => { if (ev.key === 'Enter' || ev.key === ' ') solta(); });
+                    } else {
+                        g.addEventListener('click', acionar);
+                        g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); acionar(); } });
+                    }
                 });
 
                 spec.blocos.forEach(b => {
@@ -4583,6 +4592,7 @@
             }
 
             function definir(d, id, v) { d.val[id] = v ? 1 : 0; atualizar(d); }
+            function definirVarios(d, mapa) { Object.keys(mapa).forEach(k => { d.val[k] = mapa[k] ? 1 : 0; }); atualizar(d); }
             function agendar(d, ms, fn) { d.agenda.push({ em: d.sim + ms, fn }); garantirRelogio(); }
             function reiniciar(nome) {
                 const d = diagramas[nome];
@@ -4606,6 +4616,7 @@
                 reiniciar,
                 valor: (nome, id) => valor(diagramas[nome], id),
                 definir: (nome, id, v) => definir(diagramas[nome], id, v),
+                definirVarios: (nome, mapa) => definirVarios(diagramas[nome], mapa),
                 agendar: (nome, ms, fn) => agendar(diagramas[nome], ms, fn)
             };
         })();
@@ -4861,8 +4872,8 @@
         // --- Cap. 5 (págs. 51–52): flip-flop SET/RESET ---
         LogicDiagram.criar('fig5b', 'svg-fig5b', {
             entradas: [
-                { id: 'set', rotulo: 'SET', x: 190, y: 60 },
-                { id: 'rst', rotulo: 'RESET', x: 190, y: 160 }
+                { id: 'set', rotulo: 'SET (APERTAR)', x: 170, y: 60, push: true },
+                { id: 'rst', rotulo: 'RESET (APERTAR)', x: 170, y: 160, push: true }
             ],
             blocos: [
                 { id: 'sr1', tipo: 'SR', ent: ['set', 'rst'], pref: 'S', x: 320, y: 40, w: 44, rot: 'PREFERÊNCIA NO SET' },
@@ -4878,6 +4889,7 @@
             ]
         });
 
+        (function () { const b = document.getElementById('fig5b-juntos'); if (!b) return; const liga = v => LogicDiagram.definirVarios('fig5b', { set: v, rst: v }); b.addEventListener('pointerdown', ev => { ev.preventDefault(); liga(1); }); ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(n => b.addEventListener(n, () => liga(0))); b.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && !ev.repeat) { ev.preventDefault(); liga(1); } }); b.addEventListener('keyup', ev => { if (ev.key === 'Enter' || ev.key === ' ') liga(0); }); })();
         // --- Cap. 5 (págs. 53–56): temporizadores ---
         LogicDiagram.criar('fig5c', 'svg-fig5c', {
             entradas: [{ id: 'ent', rotulo: 'ENTRADA', x: 190, y: 170 }],

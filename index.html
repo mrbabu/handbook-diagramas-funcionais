@@ -1040,8 +1040,8 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-2 no-print"><button type="button" data-lg-reset="fig2b" class="px-3 py-1.5 rounded-lg border border-paper-border dark:border-night-border font-mono text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Reiniciar</button></div>
                         </div>
-                        <div class="overflow-x-auto"><svg id="svg-fig2b" viewBox="0 0 860 130" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="O caminho de um alarme até o COS"></svg></div>
-                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> toque em "FALHA NO EQUIPAMENTO". Um relé auxiliar do equipamento manda positivo para uma binária de entrada; a unidade de controle envia a mensagem ao supervisório local, que repassa ao COS, ao ONS e a outros concentradores.</figcaption>
+                        <div class="overflow-x-auto"><svg id="svg-fig2b" viewBox="0 0 860 230" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="O caminho de um alarme até o COS"></svg></div>
+                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> toque em "FALHA NO EQUIPAMENTO". Um relé auxiliar do equipamento manda positivo para uma binária de entrada. A unidade de controle acende o LED e envia a mensagem, pela rede interna da SE, ao supervisório local, que repassa ao COS, ao ONS e a outros concentradores. Desligue "rede interna da SE OK" e o alarme para no IED: não chega ao supervisório nem ao COS. Desligue só "comunicação COS–SE OK" e ele aparece no supervisório local, mas não no COS (por isso o comando de nível 2 vira o plano B).</figcaption>
                         
                     </figure>
 
@@ -1053,8 +1053,8 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-2 no-print"><button type="button" data-lg-reset="fig2c" class="px-3 py-1.5 rounded-lg border border-paper-border dark:border-night-border font-mono text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Reiniciar</button></div>
                         </div>
-                        <div class="overflow-x-auto"><svg id="svg-fig2c" viewBox="0 0 860 170" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Da falta às duas bobinas de abertura"></svg></div>
-                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> toque em "FALTA NO SISTEMA". O relé de proteção aciona a binária de saída, que energiza o relé de disparo (94), e os contatos dele alimentam as duas bobinas de abertura. Desligue o Flex-Test de disparo (toque nele) para isolar o disparo: a abertura não chega ao disjuntor.</figcaption>
+                        <div class="overflow-x-auto"><svg id="svg-fig2c" viewBox="0 0 860 235" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Da falta às duas bobinas de abertura"></svg></div>
+                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> toque em "FALTA NO SISTEMA". O relé de proteção aciona a binária de saída, que energiza o relé de disparo (94). Os contatos dele alimentam as duas bobinas de abertura e o disjuntor abre e fica aberto. Desligue o Flex-Test de disparo (toque nele) e repita: o disparo fica isolado e a abertura não chega ao disjuntor, o que é perigoso com o equipamento em serviço. Para voltar, toque em "COMANDO DE FECHAR O DJ".</figcaption>
                         
                     </figure>
 
@@ -1066,8 +1066,8 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-2 no-print"><button type="button" data-lg-reset="fig2d" class="px-3 py-1.5 rounded-lg border border-paper-border dark:border-night-border font-mono text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Reiniciar</button></div>
                         </div>
-                        <div class="overflow-x-auto"><svg id="svg-fig2d" viewBox="0 0 860 270" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Relé de bloqueio 86: atuação e rearme"></svg></div>
-                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> ative uma proteção impeditiva (diferencial, falha de disjuntor ou zona morta) e o 86 opera, bloqueando o fechamento. Para rearmar, toque em "COMANDO DE REARME": ele só funciona se o TRIP não estiver mais presente. Marque "TRIP AINDA PRESENTE" e tente de novo.</figcaption>
+                        <div class="overflow-x-auto"><svg id="svg-fig2d" viewBox="0 0 940 345" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Relé de bloqueio 86: atuação e rearme"></svg></div>
+                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> ative uma proteção impeditiva (diferencial, falha de disjuntor ou zona morta): o relé 86 opera e o disjuntor abre. Com o 86 operado, o comando de fechar não passa, porque a permissão cai (é o intertravamento). Para rearmar, toque em "COMANDO DE REARME": ele só funciona se o TRIP não estiver mais presente. Desative a proteção e rearme; só então a permissão acende e o comando de fechar leva o disjuntor a fechar.</figcaption>
                         
                     </figure>
 </article>
@@ -4482,6 +4482,7 @@
                     d.spec.blocos.forEach(b => {
                         const ins = b.ent.map(s => { const r = ref(s); const v = valor(d, r.id); return r.neg ? 1 - v : v; });
                         const st = d.est[b.id] || (d.est[b.id] = {});
+                        if (st.q == null && b.q0) st.q = 1;
                         let o = 0;
                         if (b.tipo === 'E') o = ins.every(Boolean) ? 1 : 0;
                         else if (b.tipo === 'OU') o = ins.some(Boolean) ? 1 : 0;
@@ -5106,49 +5107,70 @@
         // --- Cap. 2 (págs. 29–35): alarme, disparo e bloqueio ---
         LogicDiagram.criar('fig2b', 'svg-fig2b', {
             faixas: [{ texto: 'ALARME: DO EQUIPAMENTO AO COS', x: 8, y: 18 }],
-            entradas: [{ id: 'falha', rotulo: 'FALHA NO EQUIPAMENTO', x: 150, y: 60 }],
+            entradas: [
+                { id: 'falha', rotulo: 'FALHA NO EQUIPAMENTO', x: 160, y: 60 },
+                { id: 'rede', rotulo: 'REDE INTERNA DA SE OK', x: 160, y: 130, v: 1 },
+                { id: 'cos', rotulo: 'COMUNICAÇÃO COS–SE OK', x: 160, y: 190, v: 1 }
+            ],
             blocos: [
                 { id: 'rele', tipo: 'E', ent: ['falha'], x: 250, y: 47, rot: 'RELÉ AUX.' },
-                { id: 'bi', tipo: 'E', ent: ['rele'], x: 350, y: 47, rot: 'BI DO IED' },
-                { id: 'uc', tipo: 'E', ent: ['bi'], x: 450, y: 47, rot: 'UNID. CONTROLE' },
-                { id: 'sup', tipo: 'E', ent: ['uc'], x: 570, y: 47, rot: 'SUPERV. LOCAL' }
-            ],
-            saidas: [{ id: 'cos', rotulo: 'ALARME NO COS / ONS', de: 'sup', x: 690, y: 60, w: 150, alarme: true }]
-        });
-        LogicDiagram.criar('fig2c', 'svg-fig2c', {
-            faixas: [{ texto: 'DISPARO (TRIP): DA FALTA À BOBINA DE ABERTURA', x: 8, y: 18 }],
-            entradas: [
-                { id: 'falta', rotulo: 'FALTA NO SISTEMA', x: 150, y: 60 },
-                { id: 'flex', rotulo: 'FLEX-TEST DE DISPARO LIGADO', x: 150, y: 110, v: 1 }
-            ],
-            blocos: [
-                { id: 'prot', tipo: 'E', ent: ['falta'], x: 250, y: 47, w: 56, rot: 'RELÉ PROTEÇÃO' },
-                { id: 'bo', tipo: 'E', ent: ['prot'], x: 350, y: 47, rot: 'BO' },
-                { id: 'r94', tipo: 'E', ent: ['bo', 'flex'], x: 450, y: 80, rot: 'RELÉ 94' },
-                { id: 'b1', tipo: 'E', ent: ['r94'], x: 560, y: 60 },
-                { id: 'b2', tipo: 'E', ent: ['r94'], x: 560, y: 110 }
+                { id: 'bi', tipo: 'E', ent: ['rele'], x: 340, y: 47, rot: 'BI DO IED' },
+                { id: 'uc', tipo: 'E', ent: ['bi'], x: 430, y: 47, rot: 'UNID. CONTROLE' },
+                { id: 'sup', tipo: 'E', ent: ['uc', 'rede'], x: 540, y: 90, rot: 'SUPERV. LOCAL' },
+                { id: 'cosb', tipo: 'E', ent: ['sup', 'cos'], x: 650, y: 130, rot: 'COS / ONS' }
             ],
             saidas: [
-                { id: 'sb1', rotulo: 'BOBINA ABERTURA 1', de: 'b1', x: 650, y: 73, w: 150 },
-                { id: 'sb2', rotulo: 'BOBINA ABERTURA 2', de: 'b2', x: 650, y: 123, w: 150 }
+                { id: 'led', rotulo: 'LED NO IED / PAINEL', de: 'uc', x: 600, y: 18, w: 150, mx: 490 },
+                { id: 'ssup', rotulo: 'ALARME NO SUPERVISÓRIO', de: 'sup', x: 700, y: 85, w: 150, mx: 590, alarme: true },
+                { id: 'scos', rotulo: 'ALARME NO COS / ONS', de: 'cosb', x: 710, y: 160, w: 140, mx: 700, alarme: true }
+            ]
+        });
+        LogicDiagram.criar('fig2c', 'svg-fig2c', {
+            faixas: [{ texto: 'DISPARO (TRIP): DA FALTA À BOBINA DE ABERTURA E AO DISJUNTOR', x: 8, y: 18 }],
+            entradas: [
+                { id: 'falta', rotulo: 'FALTA NO SISTEMA', x: 170, y: 55, pulso: true },
+                { id: 'flex', rotulo: 'FLEX-TEST DE DISPARO LIGADO', x: 170, y: 105, v: 1 },
+                { id: 'cfe', rotulo: 'COMANDO DE FECHAR O DJ', x: 170, y: 195, pulso: true }
+            ],
+            blocos: [
+                { id: 'prot', tipo: 'E', ent: ['falta'], x: 250, y: 42, w: 56, rot: 'RELÉ PROTEÇÃO' },
+                { id: 'bo', tipo: 'E', ent: ['prot'], x: 340, y: 42, rot: 'BO' },
+                { id: 'r94', tipo: 'E', ent: ['bo', 'flex'], x: 430, y: 75, rot: 'RELÉ 94' },
+                { id: 'b1', tipo: 'E', ent: ['r94'], x: 520, y: 55 },
+                { id: 'b2', tipo: 'E', ent: ['r94'], x: 520, y: 105 },
+                { id: 'dj', tipo: 'SR', ent: ['cfe', 'r94'], pref: 'R', q0: 1, x: 660, y: 160, w: 44, rot: 'DISJUNTOR' }
+            ],
+            saidas: [
+                { id: 'sb1', rotulo: 'BOBINA ABERTURA 1', de: 'b1', x: 600, y: 68, w: 150, mx: 575, segurar: 2500 },
+                { id: 'sb2', rotulo: 'BOBINA ABERTURA 2', de: 'b2', x: 600, y: 118, w: 150, mx: 575, segurar: 2500 },
+                { id: 'sdj', rotulo: 'DISJUNTOR FECHADO', de: 'dj', x: 740, y: 178, w: 110, mx: 722 }
             ]
         });
         LogicDiagram.criar('fig2d', 'svg-fig2d', {
-            faixas: [{ texto: 'BLOQUEIO DE FECHAMENTO (ANSI 86)', x: 8, y: 18 }],
+            faixas: [
+                { texto: 'BLOQUEIO DE FECHAMENTO (ANSI 86)', x: 8, y: 18 },
+                { texto: 'INTERTRAVAMENTO: O DISJUNTOR SÓ FECHA COM O 86 REARMADO', x: 8, y: 262 }
+            ],
             entradas: [
-                { id: 'dif', rotulo: 'PROTEÇÃO DIFERENCIAL', x: 190, y: 45 },
-                { id: 'bf', rotulo: 'FALHA DE DISJUNTOR (BF)', x: 190, y: 85 },
-                { id: 'zm', rotulo: 'ZONA MORTA', x: 190, y: 125 },
-                { id: 'rea', rotulo: 'COMANDO DE REARME (NÍVEL 1+)', x: 190, y: 190, pulso: true },
-                { id: 'trip', rotulo: 'TRIP AINDA PRESENTE', x: 190, y: 230 }
+                { id: 'dif', rotulo: 'PROTEÇÃO DIFERENCIAL', x: 220, y: 45 },
+                { id: 'bf', rotulo: 'FALHA DE DISJUNTOR (BF)', x: 220, y: 85 },
+                { id: 'zm', rotulo: 'ZONA MORTA', x: 220, y: 125 },
+                { id: 'trip', rotulo: 'TRIP AINDA PRESENTE', x: 220, y: 175 },
+                { id: 'rea', rotulo: 'COMANDO DE REARME (NÍVEL 1+)', x: 220, y: 215, pulso: true },
+                { id: 'cmdf', rotulo: 'COMANDO DE FECHAR O DJ', x: 220, y: 305, pulso: true }
             ],
             blocos: [
-                { id: 'imp', tipo: 'OU', ent: ['dif', 'bf', 'zm'], x: 320, y: 70, rot: 'IMPEDITIVAS' },
-                { id: 'rok', tipo: 'E', ent: ['rea', '!trip'], x: 320, y: 195, rot: 'REARME VÁLIDO' },
-                { id: 'b86', tipo: 'SR', ent: ['imp', 'rok'], pref: 'S', x: 440, y: 120, w: 44, rot: 'RELÉ 86' }
+                { id: 'imp', tipo: 'OU', ent: ['dif', 'bf', 'zm'], x: 310, y: 70, rot: 'IMPEDITIVAS' },
+                { id: 'rok', tipo: 'E', ent: ['rea', '!trip'], x: 310, y: 190, rot: 'REARME VÁLIDO' },
+                { id: 'b86', tipo: 'SR', ent: ['imp', 'rok'], pref: 'S', x: 420, y: 130, w: 44, rot: 'RELÉ 86' },
+                { id: 'perm', tipo: 'NAO', ent: ['b86'], x: 510, y: 150, rot: 'SEM 86 OPERADO' },
+                { id: 'cf', tipo: 'E', ent: ['cmdf', 'perm'], x: 590, y: 290, rot: 'FECHAR LIBERADO' },
+                { id: 'dj', tipo: 'SR', ent: ['cf', 'imp'], pref: 'R', q0: 1, x: 680, y: 290, w: 44, rot: 'DJ FECHADO' }
             ],
             saidas: [
-                { id: 'blq', rotulo: 'FECHAMENTO BLOQUEADO', cod: 'sinalizado nas binárias e LEDs', de: 'b86', x: 560, y: 138, w: 170, alarme: true }
+                { id: 'blq', rotulo: 'RELÉ 86 OPERADO (BLOQUEIO)', cod: 'sinalizado nas binárias e LEDs', de: 'b86', x: 740, y: 60, w: 190, mx: 480, alarme: true },
+                { id: 'pm', rotulo: 'PERMISSÃO PARA FECHAR', cod: 'intertravamento liberado', de: 'perm', x: 740, y: 120, w: 190, mx: 550 },
+                { id: 'sdj', rotulo: 'DISJUNTOR FECHADO', de: 'dj', x: 770, y: 308, w: 140, mx: 750 }
             ]
         });
 

@@ -3009,6 +3009,39 @@
                             <p class="text-sm !mb-0 text-paper-muted dark:text-night-muted leading-relaxed">
                                 Conferir no supervisório: ausência de <em>cartão de bloqueio</em>, sinais <em>GOOSE</em> de outro agente (solicitar rearme se operado) e alarmes de binárias. Exemplo — <strong>SF6 2º Estágio</strong> (<span class="tech-tag">DI8</span>, bornes <span class="tech-tag">A17–A18</span>): se houver +125 VCC, verificar pressão real do gás SF6 em campo; se normal, inspecionar relé <span class="tech-tag">K12</span> (contatos <span class="tech-tag">11–14</span>) e cabeamento.
                             </p>
+                            <div id="fluxo-di8" class="mt-3 rounded-lg border border-slate-300 dark:border-slate-600 p-3 text-sm" aria-live="polite">
+                                <div class="font-mono text-[11px] font-semibold text-accent dark:text-orange-400 mb-2">DIAGNÓSTICO GUIADO • SF6 2º ESTÁGIO (DI8)</div>
+                                <div id="fluxo-di8-corpo"></div>
+                                <button type="button" id="fluxo-di8-reiniciar" class="mt-2 text-xs underline text-paper-muted dark:text-night-muted" hidden>Recomeçar</button>
+                            </div>
+                            <script>
+                            (function () {
+                                const N = {
+                                    inicio: { t: 'Alarme "Perda SF6 2º estágio" na tela. Meça +125 VCC entre os bornes A17 e A18, na parte traseira da UCD1Z. Há positivo?', o: [['Sim, há +125 VCC', 'campo'], ['Não, sem positivo', 'sinal']] },
+                                    sinal: { r: 'Provável erro de sinalização no supervisório ou na UCD1Z. A binária DI8 não está realmente operada.', a: 'Investigue o endereçamento e a lógica do sinal (UCD1Z e base do supervisório). Não mexa no disjuntor.' },
+                                    campo: { t: 'O problema é real (DI8 operada). Vá a campo: há baixa pressão de gás SF6 no disjuntor?', o: [['Sim, pressão baixa', 'gas'], ['Não, pressão normal', 'circuito']] },
+                                    gas: { r: 'Baixa pressão de SF6 confirmada.', a: 'Investigue a causa (vazamento) e corrija, por exemplo repondo o gás. Com o 2º estágio ativo, o fechamento do disjuntor fica bloqueado até normalizar.' },
+                                    circuito: { r: 'Pressão normal, mas a binária indica perda: falha no circuito ao lado.', a: 'Inspecione com cuidado: cabeamento rompido, defeito no relé K12 ou nos contatos 11–14 dele (painel do disjuntor) e ausência de positivo da fonte.' }
+                                };
+                                const c = document.getElementById('fluxo-di8-corpo'), b = document.getElementById('fluxo-di8-reiniciar');
+                                function ir(k) {
+                                    const n = N[k]; c.textContent = ''; b.hidden = k === 'inicio';
+                                    const p = document.createElement('p'); p.className = 'mb-2';
+                                    if (n.t) {
+                                        p.textContent = n.t; c.appendChild(p);
+                                        n.o.forEach(([txt, prox]) => {
+                                            const x = document.createElement('button'); x.type = 'button'; x.textContent = txt;
+                                            x.className = 'mr-2 mb-1 px-3 py-1.5 rounded border border-accent text-accent dark:text-orange-400 dark:border-orange-400 hover:bg-orange-50 dark:hover:bg-slate-800';
+                                            x.onclick = () => ir(prox); c.appendChild(x);
+                                        });
+                                    } else {
+                                        p.innerHTML = '<strong></strong> <span></span>'; p.children[0].textContent = 'Diagnóstico:'; p.children[1].textContent = n.r; c.appendChild(p);
+                                        const q = document.createElement('p'); q.innerHTML = '<strong></strong> <span></span>'; q.children[0].textContent = 'O que fazer:'; q.children[1].textContent = n.a; c.appendChild(q);
+                                    }
+                                }
+                                b.onclick = () => ir('inicio'); ir('inicio');
+                            })();
+                            </script>
                         </div>
 
                         <!-- Passo 4 -->

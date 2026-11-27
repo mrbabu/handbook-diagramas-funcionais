@@ -4562,6 +4562,7 @@
                     agendar: (ms, fn) => agendar(d, ms, fn)
                 });
                 pintar(d);
+                renderDiag(d);
                 garantirRelogio();
             }
 
@@ -4592,6 +4593,24 @@
                 }, PASSO);
             }
 
+                        function renderDiag(d) {
+                if (!d.diagFn || !d.diagBox) return;
+                const r = d.diagFn(id => valor(d, id));
+                const cor = { ok: '#16A34A', aviso: '#B45309', falha: '#DC2626', info: '#64748B' }[r.n || 'info'];
+                const rot = { ok: 'ESTADO: NORMAL', aviso: 'ATENÇÃO', falha: 'DEFEITO', info: 'ESTADO' }[r.n || 'info'];
+                d.diagBox.style.borderLeft = '4px solid ' + cor;
+                d.diagBox.innerHTML = '<strong style="color:' + cor + '">' + rot + ':</strong> ' + r.estado + (r.acao ? '<br><strong>O QUE FAZER:</strong> ' + r.acao : '');
+            }
+            function registrarDiag(nome, fn) {
+                const d = diagramas[nome];
+                if (!d) return;
+                const box = document.createElement('div');
+                box.className = 'mt-3 p-3 rounded-lg border border-paper-border dark:border-night-border text-sm leading-relaxed';
+                box.setAttribute('aria-live', 'polite');
+                d.svg.parentElement.insertAdjacentElement('afterend', box);
+                d.diagFn = fn; d.diagBox = box;
+                renderDiag(d);
+            }
             function definir(d, id, v) { d.val[id] = v ? 1 : 0; atualizar(d); }
             function definirVarios(d, mapa) { Object.keys(mapa).forEach(k => { d.val[k] = mapa[k] ? 1 : 0; }); atualizar(d); }
             function agendar(d, ms, fn) { d.agenda.push({ em: d.sim + ms, fn }); garantirRelogio(); }
@@ -4614,6 +4633,7 @@
 
             return {
                 criar,
+                diag: registrarDiag,
                 reiniciar,
                 valor: (nome, id) => valor(diagramas[nome], id),
                 definir: (nome, id, v) => definir(diagramas[nome], id, v),
@@ -5361,6 +5381,119 @@
                     { x: 464, y: 52, w: 14, h: 134, titulo: 'Fechamento do circuito de corrente', texto: 'O curto entre as fases de corrente fecha o circuito do TC antes de o IED ser isolado. É ele que impede o secundário de ficar aberto.' }
                 ], 'f44-info');
             }
+        })();
+
+    
+        // === PAINEL "ESTADO + O QUE FAZER" EM CADA DIAGRAMA ===
+        // Cada função recebe v(id) (valor lógico de uma entrada ou bloco) e devolve o estado atual e a ação prática.
+        (function () {
+            const D = (n, fn) => LogicDiagram.diag(n, fn);
+            const ok = (estado, acao) => ({ n: 'ok', estado, acao });
+            const av = (estado, acao) => ({ n: 'aviso', estado, acao });
+            const fa = (estado, acao) => ({ n: 'falha', estado, acao });
+            const info = estado => ({ n: 'info', estado });
+
+            // Cap. 5: conceitos (só descrevem o estado)
+            D('fig5a', v => info(`A=${v('a')}, B=${v('b')} → OU=${v('g_or')}, NOR=${v('g_nor')}, E=${v('g_and')}, NAND=${v('g_nand')}, NEG(A)=${v('g_neg')}.`));
+            D('fig5b', v => info(`SET=${v('set')}, RESET=${v('rst')}. Preferência no SET: Q=${v('sr1')}. Preferência no RESET: Q=${v('sr2')}. ${v('set') || v('rst') ? '' : 'Com os dois soltos, Q mantém o último estado.'}`));
+            D('fig5c', v => info(`Entrada=${v('ent')}. Pickup=${v('tp1')}, dropout=${v('tp2')}, pickup/dropout=${v('tp3')}, pulso=${v('tp4')}. ${v('ent') ? 'Entrada ligada: o pickup só opera depois do tempo; o pulso opera uma vez.' : 'Entrada desligada: o dropout ainda segura a saída até o fim do tempo.'}`));
+            D('fig5d', v => info(`A variável auxiliar está em ${v('aux')}. ${v('aux') ? 'Ela chega à lógica de destino e faz o OU valer 1.' : 'Em 0, só a "outra condição" decide a lógica de destino.'}`));
+
+            // Cap. 6
+            D('fig71', v => {
+                if (v('g1')) return ok('Seccionadora ABERTA (consistida).', 'Nada a fazer. Pode manobrar para fechar.');
+                if (v('g2')) return ok('Seccionadora FECHADA (consistida).', 'Nada a fazer. Pode manobrar para abrir.');
+                if (v('g3')) return fa(`INCONSISTENTE: os dois contatos dizem aberta e fechada ao mesmo tempo.${v('t1') ? ' Já passou de 30 s: "indefinida" ativa.' : ' Contando 30 s para "indefinida".'}`, 'Confirme a posição real em campo. Revise os contatos auxiliares e a fiação (VI-0027.07 e .08). Enquanto durar, as lógicas que dependem da posição ficam bloqueadas.');
+                return av(`INDETERMINADO: nenhum contato indica a posição.${v('t1') ? ' Passou de 30 s: "indefinida" ativa.' : ' Normal durante a manobra, até 30 s.'}`, 'Se a manobra terminou, confirme a posição em campo e verifique contatos e fiação. Se ainda está manobrando, aguarde.');
+            });
+            D('fig72', v => {
+                if (v('fc')) return fa('FALHA DE COMANDO: a seccionadora não mudou de posição em 30 s.', 'Em campo, confirme a posição real. Verifique motor, tensão de comando e contatos de posição do painel da 89-101 antes de repetir.');
+                if (!v('lr')) return av('Chave 43LR em LOCAL: o comando remoto está bloqueado.', 'Passe a chave 43LR para remoto. Comando local (nível 0) só com o vão desenergizado.');
+                if (v('dg')) return fa('Defeito geral da chave: manobra impedida.', 'Corrija o defeito da seccionadora (alarme VI-0026.10) e confirme que sumiu antes de manobrar.');
+                if (v('dp')) return fa('Discordância de polos: manobra impedida.', 'Confira em campo as três fases da seccionadora. Corrija a discordância (VI-0026.09) antes de manobrar.');
+                if (!v('i1')) return av('Seccionadora COM CARGA: o disjuntor do vão (52-10) está fechado e a BF não atuou.', 'Abra o disjuntor 52-10 antes de manobrar a seccionadora. Nunca manobre com carga.');
+                if (v('ep1')) return av('Chave do IED em LOCAL: só vale comando pela IHM (EP-2 e EP-4).', 'Passe a chave do IED para remoto para comandar do supervisório.');
+                if (v('f5') || v('a5')) return ok('Comando em execução (selo ativo).', 'Aguarde a seccionadora mudar de posição (até 30 s).');
+                return ok(`Manobra LIBERADA. Seccionadora ${v('ab') ? 'aberta' : v('fe') ? 'fechada' : 'em posição indefinida'}.`, v('ab') ? 'Toque em FECHAR (REMOTO) para fechar.' : 'Toque em ABRIR (REMOTO) para abrir.');
+            });
+            D('fig79', v => {
+                const sf = ['s1', 's2', 's3', 's4'].filter(i => v(i)).length;
+                const bl = ['b1', 'b2', 'b3', 'b4', 'b5'].filter(i => v(i)).length;
+                if (sf) return fa('Perda de SF6 (2º estágio ou bloqueio geral): o disjuntor NÃO pode abrir nem fechar.', 'Confirme a pressão de SF6 em campo, ache o vazamento e reponha o gás. Não comande até normalizar.');
+                if (bl) return fa(`${bl} relé(s) de bloqueio 86 operado(s): fechamento impedido.`, 'Identifique a proteção que atuou, corrija a causa e rearme o relé 86 (só rearma sem trip presente). O 86BFCY/X vem por GOOSE: peça ao dono do vão.');
+                if (v('m1')) return av('Mola descarregada: fechamento impedido (abertura liberada).', 'Aguarde o motor carregar a mola. Se não carregar, verifique o mini disjuntor do motor e a alimentação.');
+                if (v('m4') && v('m5')) return fa('As duas supervisões de bobina de abertura em falha: fechamento impedido.', 'Verifique as duas bobinas de abertura e os circuitos de disparo antes de energizar.');
+                if (v('m9') && v('m10')) return fa('Falta de Vcc nos dois circuitos de abertura: fechamento impedido.', 'Restabeleça o Vcc de comando (mini disjuntores e fonte) nos circuitos de abertura 1 e 2.');
+                const outras = ['m2', 'm3', 'm6', 'm7', 'm8'].filter(i => v(i));
+                if (outras.length) return fa('Falha mecânica ou elétrica do disjuntor: fechamento impedido.', 'Veja qual alarme está ativo (discordância, falta de Vcc, mini disjuntor do motor, bloqueio de fechamento) e corrija em campo.');
+                return ok('Permissão para ABRIR e para FECHAR liberadas.', 'Nada a corrigir neste intertravamento.');
+            });
+            D('fig78', v => {
+                if (v('fc')) return fa('FALHA DE COMANDO: o disjuntor não mudou de posição em 500 ms.', 'Verifique as bobinas de abertura, o Vcc de comando e o circuito de abertura. Confirme a posição em campo.');
+                if (!v('lr')) return av('DJ em LOCAL (43LR): o comando remoto é bloqueado.', 'Passe a chave 43LR para remoto.');
+                if (!v('pab')) return fa('Sem permissão para abrir: perda de SF6 no 2º estágio.', 'Confirme a pressão de SF6 em campo e corrija antes de comandar.');
+                if (!(v('fe') || v('ind'))) return ok('O disjuntor já está ABERTO: não há o que abrir.', 'Para voltar a operar, use o comando de fechar (com as condições da figura anterior).');
+                if (v('s1')) return ok('Comando de abertura em execução (selo ativo).', 'Aguarde o disjuntor abrir (até 500 ms).');
+                return ok('Abertura LIBERADA: disjuntor fechado, 43LR em remoto e SF6 normal.', 'Toque em ABRIR (REMOTO) para abrir.');
+            });
+            D('fig83', v => {
+                if (v('frm') || v('fr')) return fa('FALHA DE REARME: o 86L continua operado após o comando.', 'O trip ainda deve estar presente. Elimine a causa da atuação, confirme que sumiu e comande o rearme de novo.');
+                if (!v('at')) return ok('Relé 86L normal (não operado): nada a rearmar.', 'Sem ação. O fechamento do disjuntor não está bloqueado por ele.');
+                if (v('ep1')) return av('Chave do IED em LOCAL: o rearme remoto é bloqueado.', 'Use o rearme pela IHM (EP-26) ou passe a chave do IED para remoto.');
+                return fa('Relé 86L OPERADO: o fechamento do disjuntor está bloqueado.', 'Corrija a causa da atuação, confirme que não há trip mantido e comande o rearme (remoto com chave em remoto, ou IHM com chave em local).');
+            });
+            D('fig81', v => {
+                if (v('bk3')) {
+                    const qual = v('tba') ? 'TPC-Barra A' : (v('tbb') && v('l4a') && v('cyf')) ? 'TPC-Barra B' : 'TPC-L4';
+                    return fa(`Sincronismo BLOQUEADO: disjuntor auxiliar do ${qual} aberto.`, `Feche o mini disjuntor do secundário do ${qual} e confirme a tensão. Sem isso, só o by-pass autorizado permite fechar.`);
+                }
+                if (v('bp2')) return ok('BY-PASS de sincronismo ativo: fecha sem verificar sincronismo.', 'Normal com seccionadora aberta (sem tensão em um dos lados). Confirme a condição em campo antes de fechar.');
+                if (v('vref') && v('vsin') && !(v('dv') && v('da') && v('df'))) return av('Tensão nos dois polos, mas FORA do ajuste de ' + [!v('dv') && 'módulo', !v('da') && 'ângulo', !v('df') && 'frequência'].filter(Boolean).join(' e ') + '.', 'Meça as tensões da barra e a de referência; extraia a oscilografia. Se a diferença ficar acima do ajuste, o problema é sistêmico: avise o centro de operação.');
+                if (v('ok')) return ok(v('vref') && v('vsin') ? 'Sincronismo (25) ATENDIDO: tensões dentro do ajuste.' : 'Sincronismo liberado por ausência de tensão em um ou nos dois polos (DL/DB).', 'Nada a corrigir. O fechamento pode seguir.');
+                return av('Sincronismo ainda não atendido.', 'Confira as tensões de referência e de sincronismo e os ajustes do IED.');
+            });
+
+            // Cap. 7 e 8
+            D('fig7b', v => {
+                if (v('ef')) return ok('COMANDO FECHAR enviado ao DJ 52-12.', 'Confirme em campo que o disjuntor fechou.');
+                if (!v('rem')) return fa('Chave 43L/R do disjuntor em LOCAL (DI7 sem +125 Vcc).', 'Em campo, passe a chave para remoto. Se já está, inspecione a chave S4 (contato 13-14), o cabo e o positivo da fonte.');
+                if (!v('abt')) return fa('DJ não está confirmado ABERTO (DI1/DI2).', 'Confirme em campo que as três fases estão abertas; se uma não abriu, abra o DJ antes. Inspecione os contatos NA/NF e os cabos.');
+                if (!v('lib')) return fa('DJ não está LIBERADO PARA FECHAR (intertravamentos).', 'Veja a figura de intertravamentos (pág. 94): SF6, mola, discordância, relés 86 e cartão vermelho. Siga cada binária até o campo.');
+                if (!v('sinc')) return fa('Sincronismo NÃO atendido (DI67 sem +125 Vcc).', 'Meça +125 Vcc em E7–E8. Verifique mini disjuntores de TP, a saída CO11 da UPD3Z e as tensões. Se fora do ajuste, avise o centro de operação.');
+                return ok('Todas as condições atendidas.', 'Toque em COMANDO FECHAR DJ 52-12.');
+            });
+            D('fig7c', v => {
+                const c = [['d6', 'Mola descarregada (DI6)', 'Aguarde carregar a mola ou verifique o motor.'], ['d8', 'Perda de SF6 no 2º estágio (DI8)', 'Em campo, confirme a pressão de SF6; reponha o gás e ache a causa. Se não houver baixa pressão, verifique cabo, relé k12 (contatos 11-14) e a fonte.'], ['d9', 'Discordância de polos (DI9)', 'Confira as três fases em campo e corrija.'], ['d54', 'Relé de bloqueio 86L atuado (DI54)', 'Ache a proteção que atuou, corrija e rearme o 86L.'], ['d56', 'Relé de bloqueio 86B2 atuado (DI56)', 'Ache a proteção que atuou, corrija e rearme o 86B2.'], ['go', 'Relé de bloqueio 86BF8 atuado (GOOSE de outro agente)', 'Confira no supervisório; se falhar, no IED de origem com o agente dono do vão, e peça o rearme do 86.']].filter(x => v(x[0]));
+                if (v('cv')) return fa('CARTÃO VERMELHO aplicado no 52-9: fechamento bloqueado.', 'Confirme no supervisório se ele deve estar aplicado; se foi retirado, use "Retirar cartão".');
+                if (c.length) return fa(c.map(x => x[1]).join('; ') + '.', c[0][2]);
+                return ok('DJ 52-12 LIBERADO para fechar: nenhum impedimento ativo.', 'Se mesmo assim o comando não passa, volte às outras condições (chave L/R, DJ aberto e sincronismo).');
+            });
+            D('fig8a', v => {
+                if (v('lk') && v('op')) return fa('A válvula de alívio realmente operou: o desligamento é REAL.', 'Não normalize. Inspecione o reator (pressão, óleo, aquecimento) com a equipe antes de qualquer religamento.');
+                if (v('lk')) return fa('Disparo SEM alarme: a válvula não operou, mas o contato 4-6 do k4 está selado (atuação indevida).', 'Confirme em campo as 3 fases. Para normalizar, abra o link 85 da régua X5 (painel QPC1-7BX), depois rearme o 86. Continue até a origem: relé k4, contato 4-6 e megger dos cabos.');
+                if (v('b86')) return av('Sinal removido, mas o relé 86 continua OPERADO (DJs bloqueados).', 'Dê o comando de REARME do 86; ele só vale sem o sinal presente.');
+                if (!v('dj')) return ok('86 rearmado: permissão para fechar LIBERADA.', 'Toque em COMANDO DE FECHAR O DJ.');
+                return !v('l85') ? av('DJ fechado com o link 85 ABERTO: a proteção da válvula está fora de serviço.', 'Ache e corrija a origem (k4, contato 4-6, cabos) e feche o link 85 para recolocar a proteção.') : ok('DJ fechado e proteção em serviço.', 'Sem ação.');
+            });
+
+            // Cap. 2
+            D('fig2b', v => {
+                if (!v('falha')) return ok('Sem falha no equipamento: nenhum alarme.', 'Toque em FALHA NO EQUIPAMENTO para simular.');
+                if (!v('rede')) return av('Alarme só no IED/painel: a rede interna da SE está interrompida.', 'Verifique o switch, a fibra e o endereçamento do ponto na rede interna. Enquanto isso, atenda a falha localmente.');
+                if (!v('cos')) return av('Alarme no supervisório local, mas NÃO chega ao COS.', 'Verifique o enlace COS–SE (protocolo e telecom) e avise o COS por outro meio. O comando de nível 2 vira o plano B.');
+                return ok('Alarme chegou ao COS e ao ONS.', 'Investigue o equipamento em campo e corrija a falha.');
+            });
+            D('fig2c', v => {
+                if (!v('flex')) return av('Flex-Test de disparo ISOLADO: o trip não chega ao disjuntor.', 'Só mantenha isolado durante teste ou manutenção. Normalize o Flex-Test antes de voltar à operação.');
+                if (!v('dj')) return fa('Disjuntor ABERTO por disparo.', 'Descubra a causa do trip (proteção atuada, alarmes) antes de religar. Depois, comande o fechamento.');
+                return ok('Disjuntor fechado, disparo em serviço.', 'Toque em FALTA NO SISTEMA para simular o disparo.');
+            });
+            D('fig2d', v => {
+                if (v('b86') && v('trip')) return fa('Relé 86 OPERADO e TRIP ainda presente: o rearme não funciona.', 'Elimine a causa da atuação, confirme que o trip sumiu e só então rearme.');
+                if (v('b86')) return av('Relé 86 OPERADO: o fechamento está bloqueado.', 'Corrija a causa (proteção impeditiva) e comande o rearme. Depois, comande o fechamento do disjuntor.');
+                if (!v('dj')) return ok('86 rearmado: permissão para fechar LIBERADA.', 'Toque em COMANDO DE FECHAR O DJ.');
+                return ok('Disjuntor fechado, sem bloqueio.', 'Ative uma proteção impeditiva para simular o bloqueio.');
+            });
         })();
 
     </script>

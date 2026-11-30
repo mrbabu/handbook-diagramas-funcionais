@@ -134,6 +134,149 @@
             background: rgba(120, 113, 108, 0.45);
         }
 
+        /* =========================================================
+           CAP. 09: ACCORDION DE PEGADINHAS & SIMULADO INTERATIVO
+        ========================================================== */
+        :root {
+            color-scheme: light;
+            --quiz-brand: #9A3412;
+        }
+        .dark {
+            color-scheme: dark;
+            --quiz-brand: #FB923C;
+        }
+
+        .trap-accordion details {
+            border-radius: 0.75rem;
+            border: 1px solid #E5E0D8;
+            background: rgba(255, 255, 255, 0.72);
+            margin-bottom: 0.75rem;
+        }
+        .dark .trap-accordion details {
+            border-color: #2E2D2A;
+            background: rgba(30, 30, 28, 0.72);
+        }
+        .trap-accordion summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.95rem 1.1rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .trap-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+        .trap-accordion summary::before {
+            content: "";
+            inline-size: 0.95em;
+            block-size: 0.95em;
+            flex-shrink: 0;
+            background-color: var(--quiz-brand);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+            rotate: -90deg;
+        }
+        .trap-accordion details[open] > summary::before {
+            rotate: 0deg;
+        }
+        .trap-accordion details::details-content {
+            interpolate-size: allow-keywords;
+            overflow: clip;
+            contain: layout;
+        }
+        .trap-accordion details:not([open])::details-content {
+            block-size: 0;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .trap-accordion summary::before {
+                transition: rotate 0.2s ease;
+            }
+            .trap-accordion details::details-content {
+                transition: block-size, content-visibility, display;
+                transition-duration: 0.25s;
+                transition-timing-function: ease-in-out;
+                transition-behavior: allow-discrete;
+            }
+        }
+        .trap-body {
+            padding: 0 1.1rem 1rem 2.6rem;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Brand-consistent radio controls para o Simulado */
+        .quiz-form {
+            accent-color: var(--quiz-brand);
+        }
+        .quiz-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.7rem 0.9rem;
+            border-radius: 0.65rem;
+            border: 1px solid #E5E0D8;
+            background: rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .dark .quiz-option {
+            border-color: #2E2D2A;
+            background: rgba(20, 20, 19, 0.45);
+        }
+        .quiz-option:hover {
+            border-color: rgba(154, 52, 18, 0.5);
+        }
+        .dark .quiz-option:hover {
+            border-color: rgba(251, 146, 60, 0.5);
+        }
+        .quiz-option input[type="radio"] {
+            margin-top: 0.22rem;
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        @supports not (accent-color: #9A3412) {
+            .quiz-form input[type="radio"] {
+                position: absolute !important;
+                clip-path: inset(50%) !important;
+                overflow: hidden !important;
+                width: 1px !important;
+                height: 1px !important;
+                margin: -1px !important;
+                padding: 0 !important;
+                border: 0 !important;
+                white-space: nowrap !important;
+            }
+            .quiz-option {
+                position: relative;
+                padding-left: 2.35rem;
+            }
+            .quiz-option input[type="radio"] + span::before {
+                content: "";
+                position: absolute;
+                left: 0.85rem;
+                top: 0.9rem;
+                width: 1rem;
+                height: 1rem;
+                border-radius: 9999px;
+                border: 2px solid #A8A29E;
+                background: transparent;
+                box-sizing: border-box;
+            }
+            .quiz-option input[type="radio"]:checked + span::before {
+                border-color: var(--quiz-brand);
+                background: radial-gradient(circle, var(--quiz-brand) 45%, transparent 50%);
+            }
+            .quiz-option input[type="radio"]:focus-visible + span::before {
+                outline: 2px solid var(--quiz-brand);
+                outline-offset: 2px;
+            }
+        }
+
         /* Regras otimizadas para Impressão / Salvar em PDF */
         @media print {
             @page {
@@ -253,7 +396,7 @@
                     </div>
                     <div>
                         <span class="block font-mono text-[11px] uppercase tracking-wider opacity-70 mb-1">Edição &amp; Estrutura</span>
-                        <span class="font-medium text-paper-ink dark:text-night-ink">Florianópolis-SC, 2022 • 8 Capítulos</span>
+                        <span class="font-medium text-paper-ink dark:text-night-ink">Florianópolis-SC, 2022 • 9 Capítulos</span>
                     </div>
                 </div>
 
@@ -264,6 +407,10 @@
                         <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                         </svg>
+                    </button>
+
+                    <button onclick="openHandbook(8)" class="inline-flex items-center gap-2.5 px-5 py-4 rounded-xl border border-accent/40 bg-accent-soft/80 dark:bg-accent-darkSoft/80 text-accent dark:text-orange-300 hover:border-accent text-sm font-medium transition-all cursor-pointer">
+                        <span>🎯 Simulado &amp; Pegadinhas</span>
                     </button>
 
                     <button onclick="printHandbook()" class="inline-flex items-center gap-2.5 px-5 py-4 rounded-xl border border-paper-border dark:border-night-border bg-white/60 dark:bg-night-surface/60 hover:border-accent/50 text-sm font-medium transition-all cursor-pointer">
@@ -3347,6 +3494,154 @@
                 <!-- =========================================================
                      NAVEGAÇÃO NO RODAPÉ DO CAPÍTULO
                 ========================================================== -->
+                <!-- =========================================================
+                     CAPÍTULO 09: SIMULADO INTERATIVO & PEGADINHAS DA AVALIAÇÃO
+                ========================================================== -->
+                <article id="chapter-8" class="chapter-section editorial-prose hidden">
+                    <header class="mb-10 pb-8 border-b border-paper-border dark:border-night-border">
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent dark:text-orange-400">Capítulo 09 • Revisão Calibrada pela Avaliação</span>
+                        <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4 leading-tight">
+                            Pegadinhas da Avaliação &amp; Simulado Interativo
+                        </h1>
+                        <p class="text-paper-muted dark:text-night-muted text-base !mb-0">
+                            Pontos de maior incidência de erro nas 25 questões da avaliação oficial do Módulo 1 — organizados como guia rápido de revisão e simulado interativo com meta de aprovação de <strong>70%</strong>.
+                        </p>
+                    </header>
+
+                    <section class="trap-accordion" aria-labelledby="c9-pegadinhas">
+                        <h2 id="c9-pegadinhas">1. Mapa das 8 Pegadinhas Clássicas</h2>
+                        <p class="text-sm text-paper-muted dark:text-night-muted">
+                            Abra quantos itens quiser para comparar as regras lado a lado antes de iniciar o simulado.
+                        </p>
+
+                        <details>
+                            <summary>1. Bolinha de inversão (<span class="tech-tag">o</span>) na porta E (<span class="tech-tag">&amp;</span>): bloqueio silencioso</summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <p class="!mb-2">Sempre procure círculos de inversão nas entradas de portas <span class="tech-tag">&amp;</span> antes de olhar os demais sinais:</p>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Alarme “Linha sem Tensão” com <span class="tech-tag">DISJ. AUX ABERTO = 1</span>:</strong> se o mini disjuntor do TP está aberto (nível <span class="tech-tag">1</span>), a inversora entrega <span class="tech-tag">0</span> na porta <span class="tech-tag">&amp;</span>. Resultado: o alarme <strong>não opera para nenhum valor de tensão</strong> nas três fases (proteção contra falsa indicação de linha morta).</li>
+                                    <li><strong>Permissão de manobra de seccionadora (<span class="tech-tag">89-101</span>):</strong> se o disjuntor <strong>não</strong> está aberto (<span class="tech-tag">0</span>), o <em>Desbloqueio por atuação de BF</em> precisa estar <strong>operado (<span class="tech-tag">1</span>)</strong> na porta OU (<span class="tech-tag">≥1</span>), enquanto <em>Defeito Geral</em> e <em>Discordância de Polos</em> (ambos com bolinha) precisam estar <strong>desoperados (<span class="tech-tag">0</span>)</strong>.</li>
+                                    <li><strong>Status Indefinido do disjuntor:</strong> com todas as entradas em <span class="tech-tag">0</span> (nem aberto nem fechado), a porta <span class="tech-tag">&amp;</span> com duas inversoras vai a <span class="tech-tag">1</span>, vence o temporizador de pickup e opera <strong>Indefinido</strong>.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>2. Trocas de definição: Saída Binária vs. Variável de Rede vs. GOOSE vs. Sinal Interno</summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Saída binária (BO/CO):</strong> fecha contato físico quando a lógica vai a <span class="tech-tag">1</span>; rastreada no <strong>diagrama funcional</strong> (não tem endereçamento de protocolo).</li>
+                                    <li><strong>Variável de rede:</strong> envia sinalização ao supervisório; possui endereçamento no protocolo e fica na <strong>lista de pontos</strong> (não fecha contato físico).</li>
+                                    <li><strong>GOOSE:</strong> troca de mensagens entre <strong>IEDs</strong> pela rede interna via <span class="tech-tag">IEC 61850</span> (não vem de comandos do supervisório local).</li>
+                                    <li><strong>Sinais internos:</strong> gerados pelas <strong>lógicas nativas do próprio IED</strong> (ex.: TRIPs, descritos no manual do fabricante) — não confundir com variáveis auxiliares criadas pelo usuário.</li>
+                                    <li><strong>Sinais analógicos:</strong> oriundos das entradas analógicas de TCs e TPs demonstradas nos <strong>diagramas trifilares</strong> dos cadernos funcionais.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>3. Mini disjuntores: Monopolar (CA), Bipolar (CC) e Tripolar (TP)</summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <p class="!mb-2">A avaliação costuma embaralhar os três tipos. Memorize o trio exato:</p>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Monopolar:</strong> circuitos <strong>CA</strong> auxiliares do painel (tomada, lâmpada, resistores de aquecimento).</li>
+                                    <li><strong>Bipolar:</strong> circuitos <strong>CC</strong> (alimentação de IEDs, comandos e circuitos de disparo).</li>
+                                    <li><strong>Tripolar:</strong> circuitos de tensão <strong>CA trifásica dos TPs</strong> (nos cubículos comuns dos TPs).</li>
+                                    <li><strong>Função geral:</strong> seccionar um circuito e interromper a corrente em sobrecarga ou curto-circuito.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>4. Identificação visual e características: Auxiliar, Rápido (94), Biestável (86) e Flex-Test</summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Relé auxiliar comum (ex.: Finder transparente):</strong> carcaça transparente compacta com esquema de bobina e contatos NA/NF impresso no topo.</li>
+                                    <li><strong>Relé biestável / bloqueio (<span class="tech-tag">ANSI 86</span>, ex.: Arteche BJ8 125 Vcc):</strong> carcaça retangular maior com indicador mecânico de estado <span class="tech-tag">0/1</span> e bobinas separadas de <em>set</em> e <em>reset</em>. Atua em proteções impeditivas (diferencial, BF, zona morta), pode ser físico ou virtual (SET/RESET nos IEDs), rearma a partir do nível 1 e <strong>não rearma enquanto o TRIP estiver presente</strong>.</li>
+                                    <li><strong>Relé rápido / disparo (<span class="tech-tag">ANSI 94</span>):</strong> acionado pelas BOs de TRIP dos relés de proteção; destaca-se pela <strong>velocidade de atração muito superior</strong> e <strong>elevada capacidade de passagem de corrente</strong> nos contatos.</li>
+                                    <li><strong>Bloco de teste (Flex-Test / chave de aferição):</strong> régua com chaves/alavancas para seccionar tensão e disparo e curto-circuitar corrente durante aferição e testes nos IEDs.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>5. Contatos de posição em série por fase: discordância gera <span class="tech-tag">DI1 = 0</span> e <span class="tech-tag">DI2 = 0</span></summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <p class="!mb-0">
+                                    No circuito funcional do disjuntor (<span class="tech-tag">52-12</span>), os três contatos NF de <em>Aberto</em> (<span class="tech-tag">ØA</span>, <span class="tech-tag">ØB</span>, <span class="tech-tag">ØC</span>) ficam em <strong>série</strong> alimentando <span class="tech-tag">DI1</span>, e os três contatos NA de <em>Fechado</em> ficam em <strong>série</strong> alimentando <span class="tech-tag">DI2</span>. Se as fases A e B estiverem fechadas e a fase C aberta, <strong>ambas</strong> as séries ficam interrompidas: <span class="tech-tag">DI1 = 0</span> e <span class="tech-tag">DI2 = 0</span> (status <strong>Indeterminado / Indefinido</strong>).
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>6. Hierarquia de comandos: Nível 1 (IHM), falha COS–SE e 1ª ação em falha de fechamento</summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Abrir/fechar pelo Nível 1 (tela frontal / IHM do IED):</strong> disjuntor (nível 0) em <strong>remoto</strong> + IED (nível 1) em <strong>local</strong>, <strong>não importando</strong> a posição do supervisório (nível 2).</li>
+                                    <li><strong>Falha de comunicação COS–SE:</strong> impossibilita comando <strong>apenas no nível 3 (COS)</strong>; níveis 2, 1 e 0 continuam funcionando.</li>
+                                    <li><strong>Falha de fechamento pelo COS:</strong> a 1ª ação da manutenção local é <strong>passar o supervisório da SE (nível 2) para local e tentar comandar por ele</strong>. Nunca ir direto ao nível 0 com tensão, e jamais fazer jumper na bobina de fechamento.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>7. Unifilar (disjuntor e meio + hachura) &amp; Trifilar (bloco único de 24 bornes)</summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Desenergizar uma barra no unifilar:</strong> liste todos os disjuntores ligados diretamente àquela barra (ex.: na Barra B, <span class="tech-tag">52-3</span>, <span class="tech-tag">52-6</span> e <span class="tech-tag">52-9</span>). Atenção: um disjuntor hachurado/futuro no mesmo vão (como o <span class="tech-tag">52-8</span>) não anula o disjuntor existente (<span class="tech-tag">52-9</span>) ligado à barra.</li>
+                                    <li><strong>Isolar todas as entradas de corrente no trifilar:</strong> procure a linha tracejada do bloco dedicado ao IED (ex.: <span class="tech-tag">95-1UPP</span>, bloco único de 24 bornes / 12 vias cobrindo os dois conjuntos <span class="tech-tag">TCB4</span> e <span class="tech-tag">TCB2</span>). Blocos individuais (<span class="tech-tag">95-1TCB4</span> ou <span class="tech-tag">95-1TCB2</span>) isolam apenas um dos TCs.</li>
+                                    <li><strong>Trifilar vs. Unifilar:</strong> o trifilar mostra fielmente as três fases desde TCs/TPs até Flex-Test e IEDs dentro do caderno funcional; quem simplifica em representação monofásica de referência é o <strong>unifilar</strong>.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>8. Flip-Flop S/R, Temporizador Pickup/Dropout e Análise Conjunta Funcional + Lógico</summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted">
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Flip-Flop S/R com <span class="tech-tag">R = 0</span> e estado inicial <span class="tech-tag">Q = 0</span>:</strong> ao receber pulso em <span class="tech-tag">S</span> de <span class="tech-tag">t1</span> a <span class="tech-tag">t2</span>, a saída sobe para <span class="tech-tag">1</span> em <span class="tech-tag">t1</span> e <strong>permanece selada em <span class="tech-tag">1</span> após <span class="tech-tag">t2</span></strong>.</li>
+                                    <li><strong>Temporizador Pickup/Dropout (<span class="tech-tag">t1</span> / <span class="tech-tag">t2</span>):</strong> atrasa a subida em <span class="tech-tag">t1</span> e segura a saída em <span class="tech-tag">1</span> por <span class="tech-tag">t2</span> após a queda da entrada.</li>
+                                    <li><strong>Portas combinadas:</strong> confira sempre se há bolinha na saída (<span class="tech-tag">NAND</span> inverte o resultado da <span class="tech-tag">AND</span>: <span class="tech-tag">1 NAND 1 = 0</span>).</li>
+                                    <li><strong>Regra de ouro de projeto:</strong> uma verificação completa exige cruzar <strong>diagrama funcional + diagrama lógico</strong> (o funcional sozinho não mostra lógicas internas dos IEDs nem GOOSE).</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </section>
+
+                    <section aria-labelledby="c9-simulado" class="mt-12">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+                            <div>
+                                <h2 id="c9-simulado" class="!mt-0 !mb-1">2. Simulado Interativo (Meta ≥ 70%)</h2>
+                                <p class="text-sm text-paper-muted dark:text-night-muted !mb-0">
+                                    12 questões inspiradas diretamente na avaliação final. Responda para ver o gabarito comentado na hora.
+                                </p>
+                            </div>
+                            <button type="button" onclick="resetQuiz()" class="self-start sm:self-auto px-3.5 py-2 rounded-lg border border-paper-border dark:border-night-border hover:border-accent/60 text-xs font-medium transition-colors cursor-pointer no-print">
+                                ↺ Refazer Simulado
+                            </button>
+                        </div>
+
+                        <!-- Placar ao vivo -->
+                        <div class="p-4 rounded-xl border border-paper-border dark:border-night-border bg-white/75 dark:bg-night-surface/75 mb-6 no-print">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+                                <span id="quiz-score-label" class="font-mono font-semibold text-paper-ink dark:text-night-ink">
+                                    Respondidas: 0/12 • Acertos: 0 (0%)
+                                </span>
+                                <span id="quiz-badge" class="font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-paper-surface dark:bg-night border border-paper-border dark:border-night-border text-paper-muted dark:text-night-muted">
+                                    Meta: 70%
+                                </span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-paper-border dark:bg-night-border overflow-hidden">
+                                <div id="quiz-score-bar" class="h-full bg-accent dark:bg-orange-400 transition-all duration-300" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <form id="handbook-quiz-form" class="quiz-form space-y-6" onsubmit="return false;">
+                            <!-- Populado via JS -->
+                        </form>
+                    </section>
+                </article>
+
                 <nav id="chapter-footer-nav" class="mt-16 pt-8 border-t border-paper-border dark:border-night-border flex items-center justify-between gap-4 no-print" aria-label="Navegação entre capítulos">
                     <button id="btn-prev" onclick="navigateChapter(-1)" class="group flex flex-col items-start p-4 rounded-xl border border-paper-border dark:border-night-border hover:border-accent/60 bg-white/50 dark:bg-night-surface/50 transition-all max-w-[48%] cursor-pointer">
                         <span class="font-mono text-[11px] uppercase tracking-wider text-paper-muted dark:text-night-muted group-hover:text-accent dark:group-hover:text-orange-400">← Capítulo Anterior</span>
@@ -3449,6 +3744,15 @@
                     { id: 'c8-acoes', label: 'Ações e Normalização' },
                     { id: 'c8-raiz', label: 'Busca da Causa Raiz' }
                 ]
+            },
+            {
+                id: 8,
+                number: '09',
+                title: 'Pegadinhas & Simulado Interativo',
+                subs: [
+                    { id: 'c9-pegadinhas', label: 'Mapa das 8 Pegadinhas' },
+                    { id: 'c9-simulado', label: 'Simulado Interativo (≥ 70%)' }
+                ]
             }
         ];
 
@@ -3469,6 +3773,7 @@
             updateBiDemo();
             updateCmdDemo();
             updateBoDemo();
+            initQuiz();
             window.addEventListener('scroll', updateReadingProgress, { passive: true });
         });
 
@@ -5532,6 +5837,277 @@
                 return ok('Disjuntor fechado, sem bloqueio.', 'Ative uma proteção impeditiva para simular o bloqueio.');
             });
         })();
+
+        // === CAP. 09: SIMULADO INTERATIVO CALIBRADO PELA AVALIAÇÃO ===
+        const QUIZ_STORAGE_KEY = 'handbook_pc_m1_quiz_v1';
+        const QUIZ_QUESTIONS = [
+            {
+                id: 'q1',
+                tag: 'Lógica • Intertravamento',
+                q: 'Na lógica de permissão de manobra da seccionadora 89-101 (porta OU entre "Desbloqueio por BF" e "DJ 52-10 aberto", ligada a uma porta E com "Defeito Geral" e "Discordância de Polos" invertidos), caso o disjuntor 52-10 NÃO esteja aberto, o que é necessário para liberar a manobra?',
+                options: [
+                    'BF desoperado, Defeito Geral desoperado e Discordância de Polos desoperada.',
+                    'BF operado, Defeito Geral desoperado e Discordância de Polos desoperada.',
+                    'BF operado, Defeito Geral operado e Discordância de Polos desoperada.',
+                    'Em nenhuma condição é possível manobrar com o disjuntor não aberto.'
+                ],
+                answer: 1,
+                explain: 'Com o disjuntor não aberto (0), o desbloqueio por atuação de BF precisa estar operado (1) para levar a porta OU a 1. Defeito Geral e Discordância entram com bolinha de inversão na porta E, exigindo ambos desoperados (0).'
+            },
+            {
+                id: 'q2',
+                tag: 'Lógica • Pegadinha de Inversora',
+                q: 'Na lógica de alarme "Linha sem Tensão" (três comparadores < 5% Vn ligados a uma porta E junto com "TPC-L4 – Secundário 1 – DISJ. AUX ABERTO" entrando com bolinha de inversão), se DISJ. AUX ABERTO estiver operado (1), qual tensão máxima nas três fases faz o alarme atuar?',
+                options: [
+                    'As tensões nas três fases deverão ser obrigatoriamente nulas.',
+                    'No máximo a tensão nominal (Vn).',
+                    'No máximo qualquer valor inferior a 5% de Vn.',
+                    'Nenhuma: nessa condição o alarme não opera para qualquer valor de tensão.'
+                ],
+                answer: 3,
+                explain: 'Com DISJ. AUX ABERTO = 1 passando pela inversora (o), entra 0 na porta E, travando a saída em 0 para qualquer leitura de tensão. Isso evita falso alarme de linha morta quando o mini disjuntor do TP está aberto.'
+            },
+            {
+                id: 'q3',
+                tag: 'Lógica • Variáveis de Saída',
+                q: 'Qual afirmativa é VERDADEIRA sobre sinais de saída em diagramas lógicos?',
+                options: [
+                    'Saídas binárias têm endereçamento de protocolo na lista de pontos.',
+                    'Variáveis de rede fecham fisicamente o contato da BO quando vão a nível 1.',
+                    'Sinalizações via GOOSE destinam-se a outros IEDs pela rede interna via IEC 61850.',
+                    'Entradas de informação nos IEDs não alimentam lógicas internas.'
+                ],
+                answer: 2,
+                explain: 'GOOSE trafega entre IEDs via IEC 61850. Saídas binárias fecham contato físico (no funcional) e variáveis de rede têm endereçamento de protocolo na lista de pontos.'
+            },
+            {
+                id: 'q4',
+                tag: 'Lógica • Variáveis de Entrada',
+                q: 'Qual afirmativa é VERDADEIRA sobre sinais de entrada em diagramas lógicos?',
+                options: [
+                    'Entradas binárias não dependem de presença de tensão entre os terminais.',
+                    'Sinalizações via GOOSE vêm de comandos do supervisório local.',
+                    'Sinais internos de um IED são oriundos de lógicas criadas pelo usuário.',
+                    'Sinais analógicos vêm das entradas analógicas mostradas nos trifilares dos cadernos funcionais.'
+                ],
+                answer: 3,
+                explain: 'Sinais analógicos (TCs/TPs) são rastreados nos trifilares do caderno funcional. Sinais internos vêm das lógicas nativas do próprio IED (manual do fabricante), e GOOSE vem de outros IEDs.'
+            },
+            {
+                id: 'q5',
+                tag: 'Funcional • Contatos em Série',
+                q: 'No circuito funcional de posição do disjuntor 52-12, os 3 contatos NF das fases A, B e C ficam em série na DI1 (Aberto) e os 3 contatos NA em série na DI2 (Fechado). Se as fases A e B estiverem fechadas e a fase C aberta, qual o estado de DI1 e DI2?',
+                options: [
+                    'DI1 = 0 e DI2 = 0 (indeterminado).',
+                    'DI1 = 1 e DI2 = 1 (inconsistente).',
+                    'DI1 = 0 e DI2 = 1.',
+                    'DI1 = 1 e DI2 = 0.'
+                ],
+                answer: 0,
+                explain: 'Na série de DI1 (NF), as fases A e B fechadas abrem seus contatos NF → DI1 = 0. Na série de DI2 (NA), a fase C aberta mantém seu contato NA aberto → DI2 = 0.'
+            },
+            {
+                id: 'q6',
+                tag: 'Componentes • Mini Disjuntores',
+                q: 'Sobre mini disjuntores em painéis de proteção e controle, marque a verdadeira:',
+                options: [
+                    'Seccionam um circuito e interrompem a corrente em sobrecarga ou curto-circuito.',
+                    'Tripolares são usados em tomadas, lâmpadas e resistores de aquecimento.',
+                    'Bipolares são usados para tensão CA trifásica dos TPs.',
+                    'Monopolares são usados em circuitos CC de alimentação de IEDs e disparo.'
+                ],
+                answer: 0,
+                explain: 'A regra de aplicação é: Monopolar = CA auxiliar (tomada/lâmpada/aquecimento); Bipolar = CC (IEDs e disparos); Tripolar = tensão CA trifásica dos TPs.'
+            },
+            {
+                id: 'q7',
+                tag: 'Componentes • Relés 94 e 86',
+                q: 'Qual característica diferencia os relés rápidos (ANSI 94) e qual regra vale para o bloqueio (ANSI 86)?',
+                options: [
+                    'Relés rápidos têm velocidade de atração inferior e atuam como bloqueio 86.',
+                    'Relés rápidos têm elevada capacidade de corrente nos contatos para o TRIP; o 86 atua em proteções impeditivas (diferencial, BF, zona morta).',
+                    'O bloqueio 86 só pode ser físico e só rearma pelo nível 3 (COS).',
+                    'Com o TRIP ainda presente, o rearme do 86 funciona normalmente.'
+                ],
+                answer: 1,
+                explain: 'Relés 94 têm velocidade de atração muito superior e alta capacidade de corrente nos contatos. O 86 pode ser físico (ex.: Arteche BJ8) ou virtual, rearma a partir do nível 1 e não rearma com TRIP mantido.'
+            },
+            {
+                id: 'q8',
+                tag: 'Comandos • Nível 1 (IHM)',
+                q: 'Para comandar a abertura de um disjuntor em nível 1 pela tela frontal da unidade de controle (IED), o que é obrigatório?',
+                options: [
+                    'Disjuntor em remoto e supervisório em local, sem importar o IED.',
+                    'Disjuntor em remoto e IED em local, não importando a condição do supervisório.',
+                    'Disjuntor em local e IED em local, não importando o supervisório.',
+                    'Apenas garantir que o disjuntor está em local.'
+                ],
+                answer: 1,
+                explain: 'Nível 0 (disjuntor) deve estar em remoto para aceitar comandos superiores, e o nível 1 (IED) deve estar em local para comando pela IHM. O nível 2 (supervisório) está acima e não interfere.'
+            },
+            {
+                id: 'q9',
+                tag: 'Comandos • Triagem de Falhas',
+                q: 'Se houver falha de fechamento de um disjuntor pelo COS (nível 3), qual deve ser a primeira ação da equipe local?',
+                options: [
+                    'Ir ao pátio, passar o disjuntor para local (nível 0) e fechar pelo painel do equipamento.',
+                    'Passar o supervisório da SE (nível 2) para local e tentar comandar o fechamento por ele.',
+                    'Aplicar jumper no painel de proteção diretamente na bobina de fechamento.',
+                    'Desenergizar os TPs do sincronismo.'
+                ],
+                answer: 1,
+                explain: 'Desça um nível de cada vez (nível 3 → nível 2) para isolar a camada com defeito. Jamais feche disjuntor com tensão pelo nível 0 no pátio e nunca faça jumper na bobina.'
+            },
+            {
+                id: 'q10',
+                tag: 'Trifilar • Isolação de Corrente',
+                q: 'Num trifilar onde o IED UPP/BZ recebe dois conjuntos de corrente (TCB4 e TCB2) passando pelos blocos individuais 95-1TCB4 e 95-1TCB2 e por um bloco único 95-1UPP (24 bornes) que envolve ambos os conjuntos do IED, onde inserir o pente de testes para isolar todas as entradas de corrente do IED de uma vez?',
+                options: [
+                    'Em 95-1TCB4.',
+                    'Em 95-1TCB2.',
+                    'Em 95-1UPP.',
+                    'Não é possível isolar todas as entradas com um único pente de testes.'
+                ],
+                answer: 2,
+                explain: 'O bloco 95-1UPP engloba os bornes de 1 a 12 (TCB4) e 13 a 24 (TCB2) em um único bloco dedicado ao IED, isolando todas as entradas de corrente com um só pente.'
+            },
+            {
+                id: 'q11',
+                tag: 'Lógica • Memória e Temporizador',
+                q: 'Em um Flip-Flop S/R com saída inicial Q = 0 e entrada R fixa em 0, se S recebe um pulso de nível 1 entre t1 e t2 e depois volta a 0, o que acontece com Q?',
+                options: [
+                    'Sobe para 1 em t1 e volta para 0 em t2.',
+                    'Sobe para 1 em t1 e permanece em 1 após t2.',
+                    'Permanece em 0 o tempo todo.',
+                    'Permanece em 1 desde antes de t1.'
+                ],
+                answer: 1,
+                explain: 'O pulso em S leva Q a 1 em t1. Quando S volta para 0 em t2 (com R = 0), o flip-flop mantém o estado atual (Q = 1), funcionando como selo/memória.'
+            },
+            {
+                id: 'q12',
+                tag: 'Projetos • Análise Integrada',
+                q: 'Sobre a análise de projetos de painéis de proteção e controle em subestações, qual afirmação é VERDADEIRA?',
+                options: [
+                    'Uma verificação completa exige pelo menos a análise conjunta do diagrama funcional e do diagrama lógico.',
+                    'O diagrama funcional sozinho mostra todas as lógicas implementadas nos IEDs.',
+                    'Diagramas funcionais apresentam a interligação entre sinais GOOSE dos IEDs.',
+                    'O diagrama funcional sozinho basta para investigar falhas de comando vindas do supervisório.'
+                ],
+                answer: 0,
+                explain: 'O diagrama funcional mostra as conexões físicas (internas e externas), mas lógicas internas, GOOSE e comandos de nível 2/3 exigem o cruzamento com o diagrama lógico e as listas de pontos.'
+            }
+        ];
+
+        let quizAnswers = {};
+
+        function initQuiz() {
+            const form = document.getElementById('handbook-quiz-form');
+            if (!form) return;
+            try {
+                quizAnswers = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '{}') || {};
+            } catch {
+                quizAnswers = {};
+            }
+            renderQuiz();
+            updateQuizScore();
+        }
+
+        function renderQuiz() {
+            const form = document.getElementById('handbook-quiz-form');
+            if (!form) return;
+            form.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+                const chosen = quizAnswers[item.id];
+                const hasChosen = typeof chosen === 'number';
+                const isCorrect = hasChosen && chosen === item.answer;
+                const optionsHtml = item.options.map((opt, optIdx) => {
+                    const checked = chosen === optIdx ? 'checked' : '';
+                    let stateClass = '';
+                    if (hasChosen) {
+                        if (optIdx === item.answer) {
+                            stateClass = ' !border-emerald-600/70 !bg-emerald-50/70 dark:!bg-emerald-950/30';
+                        } else if (optIdx === chosen) {
+                            stateClass = ' !border-red-600/70 !bg-red-50/70 dark:!bg-red-950/30';
+                        }
+                    }
+                    return `
+                        <label class="quiz-option${stateClass}" for="${item.id}-opt-${optIdx}">
+                            <input type="radio" id="${item.id}-opt-${optIdx}" name="${item.id}" value="${optIdx}" ${checked} onchange="handleQuizSelect('${item.id}', ${optIdx})">
+                            <span class="text-sm leading-relaxed text-paper-ink dark:text-night-ink">${opt}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                const feedbackHtml = hasChosen ? `
+                    <div class="mt-3 p-3.5 rounded-lg text-xs leading-relaxed border ${isCorrect
+                        ? 'border-emerald-600/35 bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200'
+                        : 'border-red-600/35 bg-red-50/80 dark:bg-red-950/30 text-red-950 dark:text-red-200'}">
+                        <strong class="font-mono uppercase tracking-wider">${isCorrect ? '✓ Correto' : '✕ Revise este ponto'}:</strong> ${item.explain}
+                    </div>
+                ` : '';
+
+                return `
+                    <fieldset class="p-5 rounded-xl border border-paper-border dark:border-night-border bg-white/70 dark:bg-night-surface/70">
+                        <legend class="sr-only">Questão ${idx + 1}: ${item.tag}</legend>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Questão ${String(idx + 1).padStart(2, '0')} • ${item.tag}</span>
+                        </div>
+                        <p class="text-sm sm:text-[15px] font-medium text-paper-ink dark:text-night-ink !mb-3 leading-relaxed">${item.q}</p>
+                        <div class="space-y-2">${optionsHtml}</div>
+                        ${feedbackHtml}
+                    </fieldset>
+                `;
+            }).join('');
+        }
+
+        function handleQuizSelect(qid, optIdx) {
+            quizAnswers[qid] = optIdx;
+            try {
+                localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(quizAnswers));
+            } catch {}
+            renderQuiz();
+            updateQuizScore();
+        }
+
+        function updateQuizScore() {
+            const total = QUIZ_QUESTIONS.length;
+            let answered = 0;
+            let correct = 0;
+            for (const q of QUIZ_QUESTIONS) {
+                if (typeof quizAnswers[q.id] === 'number') {
+                    answered++;
+                    if (quizAnswers[q.id] === q.answer) correct++;
+                }
+            }
+            const pct = Math.round((correct / total) * 100);
+            const label = document.getElementById('quiz-score-label');
+            const bar = document.getElementById('quiz-score-bar');
+            const badge = document.getElementById('quiz-badge');
+            if (label) label.textContent = `Respondidas: ${answered}/${total} • Acertos: ${correct} (${pct}%)`;
+            if (bar) bar.style.width = `${pct}%`;
+            if (badge) {
+                if (answered === total && pct >= 70) {
+                    badge.textContent = `Aprovado (${pct}%)`;
+                    badge.className = 'font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-600/40 text-emerald-800 dark:text-emerald-300';
+                } else if (answered === total) {
+                    badge.textContent = `Abaixo de 70% (${pct}%)`;
+                    badge.className = 'font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 border border-amber-600/40 text-amber-800 dark:text-amber-300';
+                } else {
+                    badge.textContent = 'Meta: 70%';
+                    badge.className = 'font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-paper-surface dark:bg-night border border-paper-border dark:border-night-border text-paper-muted dark:text-night-muted';
+                }
+            }
+        }
+
+        function resetQuiz() {
+            quizAnswers = {};
+            try {
+                localStorage.removeItem(QUIZ_STORAGE_KEY);
+            } catch {}
+            renderQuiz();
+            updateQuizScore();
+            if (typeof showToast === 'function') showToast('Simulado reiniciado.');
+        }
 
     </script>
 <div class="no-print" style="max-width:56rem;margin:0 auto;padding:1.5rem 1rem 2.5rem;font:12px/1.6 Inter,system-ui,sans-serif;color:#57534E;text-align:center">Projeto independente de estudo, não oficial. Resume e redesenha, com explicações próprias, o conteúdo do curso &quot;Noções Básicas sobre Diagramas Funcionais e Lógicos&quot; (Florianópolis-SC, 2022), de Mayke Dessbesell, Fernando Lima de Souza e Rafael José Pereira. Os direitos do conteúdo original pertencem aos autores. Os valores marcados como ilustrativos não são do curso. Não use este material para operar instalações reais: confira sempre os diagramas, manuais e procedimentos da instalação.</div>

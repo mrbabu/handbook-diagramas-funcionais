@@ -552,7 +552,7 @@
             <div class="p-4 border-t border-paper-border dark:border-night-border space-y-2">
                 <div class="flex items-center justify-between text-xs text-paper-muted dark:text-night-muted">
                     <span>Checklists de Campo</span>
-                    <span id="checklist-global-status" class="font-mono font-medium text-accent dark:text-orange-400">0/10</span>
+                    <span id="checklist-global-status" class="font-mono font-medium text-accent dark:text-orange-400">0/12</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-paper-border dark:bg-night-border overflow-hidden">
                     <div id="checklist-global-bar" class="h-full bg-accent dark:bg-orange-400 transition-all duration-300" style="width: 0%;"></div>
@@ -1217,6 +1217,188 @@
                         <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> ative uma proteção impeditiva (diferencial, falha de disjuntor ou zona morta): o relé 86 opera e o disjuntor abre. Com o 86 operado, o comando de fechar não passa, porque a permissão cai (é o intertravamento). Para rearmar, toque em "COMANDO DE REARME": ele só funciona se o TRIP não estiver mais presente. Desative a proteção e rearme; só então a permissão acende e o comando de fechar leva o disjuntor a fechar.</figcaption>
                         
                     </figure>
+
+<section class="my-8 space-y-4 avoid-break" aria-label="Procedimentos Operacionais de Alarmes, Disparo 94 e Bloqueio 86">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent dark:text-orange-400 font-semibold">Procedimentos Ponta a Ponta • Operação Real</span>
+                            <span class="text-xs text-paper-muted dark:text-night-muted hidden sm:inline">Clique para expandir o passo a passo</span>
+                        </div>
+
+                        <!-- Accordion 1: Quando um Alarme Cai -->
+                        <details class="group rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm overflow-hidden avoid-break">
+                            <summary class="list-none cursor-pointer p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-paper-surface/60 dark:hover:bg-white/[0.03] transition-colors [&::-webkit-details-marker]:hidden">
+                                <div>
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Fluxo N3 → N2 → N1 → N0 → Normalização</span>
+                                    <h3 class="!mt-0.5 !mb-1 text-sm sm:text-base font-serif text-paper-ink dark:text-night-ink">Procedimento Ponta a Ponta — Quando um Alarme Cai (N3 → N2 → N1 → N0 → Normalização)</h3>
+                                    <p class="text-xs text-paper-muted dark:text-night-muted !mb-0 leading-relaxed">Da chegada do evento na lista de alarmes/SOE do COS até a inspeção em pátio, correção e devolução formal do equipamento.</p>
+                                </div>
+                                <span class="shrink-0 mt-1 w-7 h-7 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180 no-print" aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </summary>
+                            <div class="px-4 sm:px-6 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-4 text-sm leading-relaxed">
+                                <ol class="space-y-3 list-none !pl-0 !my-0">
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Recebimento e reconhecimento no COS (<span class="tech-tag">N3</span>) e análise de <span class="tech-tag">SOE</span>:</strong>
+                                            reconhecer o alarme na tela do SCADA sem silenciar o acompanhamento, registrando o horário exato (milissegundos no <em>Sequence of Events</em>), o vão afetado, se o alarme é <em>persistente</em> ou <em>intermitente</em> e se veio acompanhado de mudança de estado de disjuntor ou perda de medição.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Triagem de criticidade e impacto operativo:</strong>
+                                            classificar imediatamente se há risco de desligamento iminente ou perda de proteção (ex.: <span class="tech-tag">FALHA CC</span>, <span class="tech-tag">BLOQUEIO SF6</span>, <span class="tech-tag">FALHA IED</span>, <span class="tech-tag">MINI DJ TP</span>) versus alarme de supervisão/manutenção programável (ex.: temperatura em 1º estágio, umidade de caixa). Se houver perda de telecontrole <span class="tech-tag">COS–SE</span>, validar o estado diretamente no supervisório local (<span class="tech-tag">N2</span>).
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Comunicação e despacho da equipe local:</strong>
+                                            acionar o operador/mantenedor da subestação informando o nome exato do ponto alarmado, o horário de ocorrência, o contexto operativo do vão (energizado/desenergizado, carga) e quaisquer restrições de manobra antes da intervenção.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Verificação no painel, IHM do IED e réguas de bornes (<span class="tech-tag">N1</span>):</strong>
+                                            na casa de comando, confirmar LEDs e lista de eventos internos da unidade de controle/proteção, checar se há falha de rede interna da SE e, com o diagrama funcional em mãos, identificar a entrada binária (<span class="tech-tag">BI</span>) e o borne correspondente para distinguir <em>alarme real vindo do pátio</em> de <em>falha de fiação/relé auxiliar ou perda de alimentação CC</em>.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">5</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Inspeção de campo no equipamento (<span class="tech-tag">N0</span>):</strong>
+                                            no pátio, com EPIs adequados e sem violar distâncias de segurança, verificar o equipamento primário e o painel/caixa de comando local: manômetros de <span class="tech-tag">SF6</span>, nível/temperatura de óleo, posição de mini disjuntores, estado de contatos auxiliares (<span class="tech-tag">NA</span>/<span class="tech-tag">NF</span>), aquecimento anormal, ruídos ou odores.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">6</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Ação corretiva ou mitigação controlada:</strong>
+                                            eliminar a causa raiz dentro da autorização concedida pelo COS (ou aplicar medida de contenção/restrição operativa caso exija desligamento programado para manutenção pesada), garantindo que nenhuma chave <span class="tech-tag">LOCAL/REMOTO</span> ou <span class="tech-tag">Flex-Test</span> fique fora da posição normal ao final.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">7</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Confirmação de limpeza e devolução formal (<span class="tech-tag">N1 → N2 → N3</span>):</strong>
+                                            executar o <em>reset</em> de LEDs/alarmes memorizados no IED (<span class="tech-tag">N1</span>), conferir o desaparecimento do ponto na lista de alarmes ativos do supervisório local (<span class="tech-tag">N2</span>), confirmar com o COS (<span class="tech-tag">N3</span>) a normalização na tela do SCADA e encerrar a ocorrência com registro claro da causa e ação tomada.
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
+                        </details>
+
+                        <!-- Accordion 2: Atuação de Disparo (94) e Rearme Seguro do Bloqueio (86) -->
+                        <details class="group rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm overflow-hidden avoid-break">
+                            <summary class="list-none cursor-pointer p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-paper-surface/60 dark:hover:bg-white/[0.03] transition-colors [&::-webkit-details-marker]:hidden">
+                                <div>
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Proteção Impeditiva • ANSI 94 &amp; 86</span>
+                                    <h3 class="!mt-0.5 !mb-1 text-sm sm:text-base font-serif text-paper-ink dark:text-night-ink">Procedimento Ponta a Ponta — Atuação de Disparo (94) e Rearme Seguro do Bloqueio (86)</h3>
+                                    <p class="text-xs text-paper-muted dark:text-night-muted !mb-0 leading-relaxed">Sequência segura após atuação de proteção impeditiva: coleta de evidências, inspeção de campo, eliminação do TRIP mantido e rearme autorizado.</p>
+                                </div>
+                                <span class="shrink-0 mt-1 w-7 h-7 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180 no-print" aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </summary>
+                            <div class="px-4 sm:px-6 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-4 text-sm leading-relaxed">
+                                <ol class="space-y-3 list-none !pl-0 !my-0">
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Preservar evidências e coletar eventos/oscilografia no IED:</strong>
+                                            <strong>antes de qualquer reset</strong>, fotografar LEDs/bandeirolas do painel e extrair registros de eventos (<span class="tech-tag">SOE</span>), relatórios de falta e oscilografias (<span class="tech-tag">COMTRADE</span>) dos IEDs principal e alternado, identificando qual função atuou (ex.: <span class="tech-tag">87</span>, <span class="tech-tag">50BF</span>, zona morta, proteção intrínseca) e quais saídas de disparo (<span class="tech-tag">94</span>) foram energizadas.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Diferenciar o bloqueio <span class="tech-tag">86</span> físico vs. virtual:</strong>
+                                            verificar no diagrama funcional e no painel se o bloqueio atuado é <strong>86 físico</strong> (relé eletromecânico biestável com bandeirola/manopla mecânica ou bobina de rearme elétrico no painel) ou <strong>86 virtual</strong> (bloco lógico <span class="tech-tag">SET/RESET</span> interno ao IED/unidade de controle). Em muitos vãos ambos coexistem e precisam ser verificados em conjunto.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Inspeção minuciosa de campo confirmando ausência de falta:</strong>
+                                            inspecionar o equipamento protegido e todo o vão no pátio (<span class="tech-tag">N0</span>) em busca de vestígios de arco elétrico, atuação de Buchholz/válvula de alívio de pressão, vazamento de gás/óleo, isoladores avariados ou animais/objetos estranhos. <em>Nunca</em> rearmar o <span class="tech-tag">86</span> sem descartar falta interna ou defeito permanente no equipamento.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Confirmar eliminação do <span class="tech-tag">TRIP</span> mantido:</strong>
+                                            verificar na IHM do IED e nos relés auxiliares (<span class="tech-tag">94</span>) que nenhuma ordem de disparo ou contato de proteção intrínseca permanece fechado. Enquanto o sinal de <span class="tech-tag">TRIP</span> estiver presente, a lógica de <span class="tech-tag">SET</span> domina (ou a bobina de atuação do <span class="tech-tag">86</span> físico permanece energizada) e o rearme será recusado ou provocará nova atuação imediata.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">5</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Obter autorização formal do COS (<span class="tech-tag">N3</span>):</strong>
+                                            reportar ao COS os eventos coletados, o resultado da inspeção de campo e a confirmação de que a condição de disparo cessou. Somente após análise da engenharia/operação e liberação formal do COS prosseguir para o rearme.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">6</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Executar o rearme e confirmar liberação do fechamento:</strong>
+                                            rearmar o <span class="tech-tag">86</span> (via manopla/botão no painel para físico ou comando <span class="tech-tag">N1+</span> para virtual), verificar o retorno da bandeirola/LED de bloqueio ao estado normal, confirmar nos níveis <span class="tech-tag">N1 → N2 → N3</span> que o alarme <span class="tech-tag">86 OPERADO</span> sumiu e que a permissão de fechamento do disjuntor (intertravamento + sincronismo) foi restabelecida para a manobra coordenada pelo COS.
+                                        </div>
+                                    </li>
+                                </ol>
+                                <div class="p-3.5 rounded-xl border border-amber-500/35 bg-amber-50/70 dark:bg-amber-950/30 text-xs leading-relaxed text-paper-ink dark:text-night-ink">
+                                    <strong class="font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">Regra de ouro:</strong> o relé <span class="tech-tag">86</span> existe justamente para <em>impedir religamento automático ou impulsivo</em> sobre uma falta grave. Rearme sem investigação prévia pode destruir o equipamento primário e comprometer o barramento.
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Bloco Compacto: Vídeos de Referência (Operação Real) -->
+                        <aside class="rounded-2xl border border-paper-border dark:border-night-border bg-paper-surface/55 dark:bg-night-surface/50 p-4 sm:p-5 avoid-break">
+                            <div class="mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Acervo Audiovisual • Referência Externa</span>
+                                <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif text-paper-ink dark:text-night-ink">Vídeos de Referência (Operação Real)</h3>
+                            </div>
+                            <div class="grid gap-2.5 sm:grid-cols-2">
+                                <a href="https://www.youtube.com/watch?v=F-Bxxix9yJw" target="_blank" rel="noopener" class="group flex items-start gap-3 p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 hover:border-accent/50 dark:hover:border-orange-400/50 transition-colors no-underline">
+                                    <span class="shrink-0 mt-0.5 w-7 h-7 rounded-lg bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-orange-400 flex items-center justify-center font-mono text-xs font-bold" aria-hidden="true">▶</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs sm:text-sm font-semibold text-paper-ink dark:text-night-ink group-hover:text-accent dark:group-hover:text-orange-400 transition-colors leading-snug">Visita Virtual a uma Subestação Real</div>
+                                        <div class="text-[11px] font-mono text-paper-muted dark:text-night-muted mt-0.5">GrEEN Unipampa • YouTube ↗</div>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/watch?v=UUgQm1DHo3I" target="_blank" rel="noopener" class="group flex items-start gap-3 p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 hover:border-accent/50 dark:hover:border-orange-400/50 transition-colors no-underline">
+                                    <span class="shrink-0 mt-0.5 w-7 h-7 rounded-lg bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-orange-400 flex items-center justify-center font-mono text-xs font-bold" aria-hidden="true">▶</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs sm:text-sm font-semibold text-paper-ink dark:text-night-ink group-hover:text-accent dark:group-hover:text-orange-400 transition-colors leading-snug">Conheça sala de controle de uma Subestação 138 kV</div>
+                                        <div class="text-[11px] font-mono text-paper-muted dark:text-night-muted mt-0.5">Elétrica na Prática • YouTube ↗</div>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/watch?v=boXb25ME1zM" target="_blank" rel="noopener" class="group flex items-start gap-3 p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 hover:border-accent/50 dark:hover:border-orange-400/50 transition-colors no-underline">
+                                    <span class="shrink-0 mt-0.5 w-7 h-7 rounded-lg bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-orange-400 flex items-center justify-center font-mono text-xs font-bold" aria-hidden="true">▶</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs sm:text-sm font-semibold text-paper-ink dark:text-night-ink group-hover:text-accent dark:group-hover:text-orange-400 transition-colors leading-snug">Painéis Elétricos da Casa de Comando</div>
+                                        <div class="text-[11px] font-mono text-paper-muted dark:text-night-muted mt-0.5">Engegroup • YouTube ↗</div>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/watch?v=IUulXn7RBPk" target="_blank" rel="noopener" class="group flex items-start gap-3 p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 hover:border-accent/50 dark:hover:border-orange-400/50 transition-colors no-underline">
+                                    <span class="shrink-0 mt-0.5 w-7 h-7 rounded-lg bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-orange-400 flex items-center justify-center font-mono text-xs font-bold" aria-hidden="true">▶</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs sm:text-sm font-semibold text-paper-ink dark:text-night-ink group-hover:text-accent dark:group-hover:text-orange-400 transition-colors leading-snug">Como funciona o Relé de Bloqueio 86</div>
+                                        <div class="text-[11px] font-mono text-paper-muted dark:text-night-muted mt-0.5">Shalom Adonai • YouTube ↗</div>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/watch?v=A7oofzaXfAk" target="_blank" rel="noopener" class="group flex items-start gap-3 p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 hover:border-accent/50 dark:hover:border-orange-400/50 transition-colors no-underline sm:col-span-2">
+                                    <span class="shrink-0 mt-0.5 w-7 h-7 rounded-lg bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-orange-400 flex items-center justify-center font-mono text-xs font-bold" aria-hidden="true">▶</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs sm:text-sm font-semibold text-paper-ink dark:text-night-ink group-hover:text-accent dark:group-hover:text-orange-400 transition-colors leading-snug">HT &amp; LT Panel Lockout Relay Reset / 86 Relay</div>
+                                        <div class="text-[11px] font-mono text-paper-muted dark:text-night-muted mt-0.5">The Engineering Waley • YouTube ↗</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </aside>
+                    </section>
 </article>
 
                 <!-- =========================================================
@@ -1347,15 +1529,55 @@
                     </div>
 
                     
-                    <figure id="fig-4a-corrente" class="my-8 lg:-mx-16 xl:-mx-40 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 p-4 sm:p-6 shadow-sm avoid-break">
-                        <div class="pb-4 mb-4 border-b border-paper-border dark:border-night-border">
-                            <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Exemplo Real • Págs. 42–45 — Circuito de Corrente</span>
-                            <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif">Isolar o IED sem abrir o circuito do TC</h3>
+                    <!-- Explicação visual simples antes dos 3 simuladores -->
+                    <div class="my-8 p-5 sm:p-6 rounded-2xl border border-accent/30 bg-accent-soft/60 dark:bg-accent-darkSoft/50 space-y-4 avoid-break">
+                        <div class="font-mono text-xs uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">
+                            💡 Entenda de vez antes de mexer nos diagramas: TC vs. TP vs. Disparos
                         </div>
+                        <p class="text-sm leading-relaxed text-paper-ink dark:text-night-ink !mb-2">
+                            Para testar um relé (IED) com a subestação ligada, você precisa separar o relé dos fios que vêm do pátio. Só que <strong>corrente (TC)</strong> e <strong>tensão (TP)</strong> funcionam de formas opostas:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-night-surface/90 border border-paper-border dark:border-night-border">
+                                <span class="font-mono text-[11px] font-bold text-red-700 dark:text-red-400 uppercase">1º Passo • Disparos (TRIP)</span>
+                                <p class="text-xs leading-relaxed text-paper-muted dark:text-night-muted mt-1.5 !mb-0">
+                                    <strong>Isole sempre primeiro!</strong> Se você cortar tensão ou corrente com o disparo ligado, o relé pensa que houve curto/subtensão na linha e <strong>abre o disjuntor por engano</strong>.
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-night-surface/90 border border-paper-border dark:border-night-border">
+                                <span class="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">2º • Corrente (TC) = Bomba d'água</span>
+                                <p class="text-xs leading-relaxed text-paper-muted dark:text-night-muted mt-1.5 !mb-0">
+                                    A corrente <strong>precisa continuar circulando</strong>. Por isso, a chave de aferição faz um <strong>atalho em curto</strong> no TC antes de desconectar o relé. <strong>Jamais abra</strong> um TC energizado (gera sobretensão explosiva).
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-night-surface/90 border border-paper-border dark:border-night-border">
+                                <span class="font-mono text-[11px] font-bold text-amber-700 dark:text-amber-400 uppercase">3º • Tensão (TP) = Tomada comum</span>
+                                <p class="text-xs leading-relaxed text-paper-muted dark:text-night-muted mt-1.5 !mb-0">
+                                    É o oposto do TC: na tensão você <strong>nunca faz curto</strong>, você apenas <strong>abre/desliga</strong> (no mini disjuntor tripolar do pátio ou no Flex-Test). Um contato <strong>NF</strong> avisa o sistema que o disjuntor foi desligado.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <figure id="fig-4a-corrente" class="my-8 lg:-mx-16 xl:-mx-40 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 p-4 sm:p-6 shadow-sm avoid-break">
+                        <div class="pb-4 mb-3 border-b border-paper-border dark:border-night-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Simulador 1 (Págs. 42–45) • Circuito de Corrente (TC)</span>
+                                <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif">Ordem correta para isolar a corrente sem abrir o TC</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 no-print">
+                                <button type="button" onclick="setScenario4a(true, true, true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 text-[11px] font-mono cursor-pointer">▶ Passo a passo seguro</button>
+                                <button type="button" onclick="setScenario4a(false, false, true)" class="px-2.5 py-1.5 rounded-lg bg-red-700 text-white hover:bg-red-800 text-[11px] font-mono cursor-pointer">⚠️ Erro proibido (TC aberto)</button>
+                                <button type="button" onclick="setScenario4a(false, false, false)" class="px-2.5 py-1.5 rounded-lg border border-paper-border dark:border-night-border text-[11px] font-mono cursor-pointer">↺ Normal</button>
+                            </div>
+                        </div>
+                        <p class="text-xs text-paper-muted dark:text-night-muted !mb-3">
+                            Na prática, ao inserir o pente no <strong>Flex-Test</strong>, o próprio pente executa os passos <strong>2º</strong> e <strong>3º</strong> nessa ordem mecânica (curto-circuita o TC antes de separar o IED). Clique nos botões acima ou marque na ordem abaixo:
+                        </p>
                         <div class="grid gap-2 sm:grid-cols-3 mb-3 no-print">
-                            <label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="tri-curto" type="checkbox" onchange="updateTrifilar()"> Chave de aferição em curto</label>
-                            <label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="tri-iso" type="checkbox" onchange="updateTrifilar()"> IED isolado do circuito</label>
-                            <label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="tri-disp" type="checkbox" onchange="updateTrifilar()"> Disparos isolados</label>
+                            <label class="flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="tri-disp" type="checkbox" onchange="updateTrifilar()"> <span><strong>1º</strong> Isolar disparos (TRIP)</span></label>
+                            <label class="flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="tri-curto" type="checkbox" onchange="updateTrifilar()"> <span><strong>2º</strong> Fechar curto no TC</span></label>
+                            <label class="flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="tri-iso" type="checkbox" onchange="updateTrifilar()"> <span><strong>3º</strong> Isolar o IED p/ teste</span></label>
                         </div>
                         <div class="overflow-x-auto">
                             <svg id="svg-fig4a" viewBox="0 0 860 190" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Circuito secundário do TC passando pela chave de aferição até o IED">
@@ -1378,36 +1600,46 @@
                             </svg>
                         </div>
                         <p id="tri-msg" class="mt-3 text-sm font-semibold !mb-0" aria-live="polite"></p>
-                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> com o vão energizado, o circuito de corrente só pode ser isolado dos IEDs pelas chaves de aferição, e nunca aberto. Tente "IED isolado" sem o curto para ver o perigo, depois marque as duas. Isolar ou normalizar a medição de um relé de proteção pode provocar disparo, então isole os disparos antes.</figcaption>
                     </figure>
 
                     <figure id="fig-4b-tensao" class="my-8 lg:-mx-16 xl:-mx-40 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 p-4 sm:p-6 shadow-sm avoid-break">
-                        <div class="pb-4 mb-4 border-b border-paper-border dark:border-night-border">
-                            <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Exemplo Real • Pág. 43 — Circuito de Tensão no Pátio</span>
-                            <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif">Do TP ao IED, passando pelo mini disjuntor tripolar</h3>
+                        <div class="pb-4 mb-3 border-b border-paper-border dark:border-night-border">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Simulador 2 (Pág. 43) • Circuito de Tensão no Pátio (TP)</span>
+                            <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif">O que acontece quando o mini disjuntor tripolar do TP desliga?</h3>
                         </div>
-                        <div class="mb-3 no-print"><label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="f43-chave" type="checkbox" checked> Mini disjuntor DJ3 ligado</label></div>
+                        <p class="text-xs text-paper-muted dark:text-night-muted !mb-3">
+                            Aqui vemos a folha do <strong>pátio</strong>: os 3 TPs (<span class="tech-tag">ØA</span>, <span class="tech-tag">ØB</span>, <span class="tech-tag">ØC</span>) passam pelo mini disjuntor tripolar <span class="tech-tag">DJ3</span> antes de seguir para os relés. Desmarque a caixa abaixo para desligar o disjuntor e observe: <strong>(1)</strong> a tensão some nos IEDs e <strong>(2)</strong> o contato <strong>NF</strong> à direita fecha para gerar o alarme <span class="tech-tag">MINI DJ DESLIGADO</span>.
+                        </p>
+                        <div class="mb-3 no-print"><label class="inline-flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="f43-chave" type="checkbox" checked> <span><strong>Mini disjuntor tripolar DJ3 fechado</strong> (desmarque para abrir/seccionar a tensão)</span></label></div>
                         <div class="overflow-x-auto"><svg id="svg-fig4b" viewBox="0 0 860 375" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Circuito de tensão no pátio: três TPs, mini disjuntor tripolar, relé auxiliar e IEDs"></svg></div>
                         <p id="f43-msg" class="mt-3 text-sm font-semibold !mb-0" aria-live="polite"></p>
-                        <div id="f43-info" class="mt-3 p-3 rounded-lg border border-paper-border dark:border-night-border text-sm leading-relaxed" aria-live="polite">Toque nos blocos tracejados para ver o que cada elemento significa.</div>
-                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> desligue o mini disjuntor e veja a tensão sumir nos IEDs enquanto o relé auxiliar sinaliza o alarme. Para simplificar, cada TP aparece com um só secundário; no original ele tem três (1X, 2X e 3X).</figcaption>
+                        <div id="f43-info" class="mt-3 p-3 rounded-lg border border-paper-border dark:border-night-border text-xs sm:text-sm leading-relaxed" aria-live="polite">👆 Dica: clique em qualquer caixa tracejada laranja no desenho para ler a função daquele componente.</div>
                     </figure>
 
                     <figure id="fig-4c-ied" class="my-8 lg:-mx-16 xl:-mx-40 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 p-4 sm:p-6 shadow-sm avoid-break">
-                        <div class="pb-4 mb-4 border-b border-paper-border dark:border-night-border">
-                            <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Exemplo Real • Pág. 44 — IED na Sala de Controle</span>
-                            <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif">Réguas, Flex-Teste e bobinas do UPD4Z</h3>
+                        <div class="pb-4 mb-3 border-b border-paper-border dark:border-night-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Simulador 3 (Pág. 44) • Chegada no Painel da Sala de Controle</span>
+                                <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif">Visão completa: Réguas → Flex-Test → Bobinas internas do relé UPD4Z</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 no-print">
+                                <button type="button" onclick="setScenario4c(true, true, true, true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 text-[11px] font-mono cursor-pointer">▶ Isolar tudo com segurança</button>
+                                <button type="button" onclick="setScenario4c(false, false, true, false)" class="px-2.5 py-1.5 rounded-lg bg-red-700 text-white hover:bg-red-800 text-[11px] font-mono cursor-pointer">⚠️ Erro proibido</button>
+                                <button type="button" onclick="setScenario4c(false, false, false, false)" class="px-2.5 py-1.5 rounded-lg border border-paper-border dark:border-night-border text-[11px] font-mono cursor-pointer">↺ Normal</button>
+                            </div>
                         </div>
+                        <p class="text-xs text-paper-muted dark:text-night-muted !mb-3">
+                            Esta é a segunda folha do trifilar (sala de controle), onde corrente e tensão chegam juntas no mesmo relé: as 4 bobinas de cima (<span class="tech-tag">IA, IB, IC, IN</span>) medem <strong>corrente</strong> e as 4 de baixo (<span class="tech-tag">VA, VB, VC, VX</span>) medem <strong>tensão da linha e sincronismo</strong>.
+                        </p>
                         <div class="grid gap-2 sm:grid-cols-4 mb-3 no-print">
-                            <label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="f44-curto" type="checkbox"> Curto no circuito de corrente</label>
-                            <label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="f44-isoc" type="checkbox"> Corrente isolada do IED</label>
-                            <label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="f44-isot" type="checkbox"> Tensão isolada do IED</label>
-                            <label class="flex items-center gap-2 font-mono text-xs p-2 rounded-lg border border-paper-border dark:border-night-border cursor-pointer"><input id="f44-disp" type="checkbox"> Disparos isolados</label>
+                            <label class="flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="f44-disp" type="checkbox"> <span><strong>1º</strong> Isolar disparos</span></label>
+                            <label class="flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="f44-curto" type="checkbox"> <span><strong>2º</strong> Curto no TC</span></label>
+                            <label class="flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="f44-isoc" type="checkbox"> <span><strong>3º</strong> Isolar corrente</span></label>
+                            <label class="flex items-center gap-2 font-mono text-xs p-2.5 rounded-lg border border-paper-border dark:border-night-border cursor-pointer bg-paper/50 dark:bg-night/40"><input id="f44-isot" type="checkbox"> <span><strong>4º</strong> Isolar tensão</span></label>
                         </div>
                         <div class="overflow-x-auto"><svg id="svg-fig4c" viewBox="0 0 860 395" class="w-full min-w-[840px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Circuitos de corrente e tensão passando pelo Flex-Teste até as bobinas do IED UPD4Z"></svg></div>
                         <p id="f44-msg" class="mt-3 text-sm font-semibold !mb-0" aria-live="polite"></p>
-                        <div id="f44-info" class="mt-3 p-3 rounded-lg border border-paper-border dark:border-night-border text-sm leading-relaxed" aria-live="polite">Toque nos blocos tracejados para ver o que cada elemento significa.</div>
-                        <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> isole a corrente ou a tensão no Flex-Teste e veja quais bobinas do IED deixam de medir. Isolar a corrente sem o curto é o erro perigoso: o secundário do TC não pode ficar aberto com o vão energizado.</figcaption>
+                        <div id="f44-info" class="mt-3 p-3 rounded-lg border border-paper-border dark:border-night-border text-xs sm:text-sm leading-relaxed" aria-live="polite">👆 Dica: clique nas áreas tracejadas laranjas do desenho para ver o que significa cada parte do painel.</div>
                     </figure>
 <h2 id="c4-seguranca">Regras Críticas de Isolação e Medição</h2>
                     <div class="callout-box my-7 p-5 rounded-xl border-l-4 border-red-600 bg-red-50/80 dark:bg-red-950/35 space-y-3">
@@ -1424,6 +1656,180 @@
                     <p class="text-sm text-paper-muted dark:text-night-muted">
                         <em>Nota:</em> As medições de tensão e corrente exibidas na tela do supervisório são, na maioria dos casos, originadas pelas <strong>unidades de controle do vão</strong> e enviadas via protocolo de comunicação.
                     </p>
+
+<section class="my-8 space-y-4 avoid-break" aria-label="Procedimentos Operacionais de Flex-Test e Mini Disjuntor de TP">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent dark:text-orange-400 font-semibold">Procedimentos Ponta a Ponta • Intervenção em TC e TP</span>
+                            <span class="text-xs text-paper-muted dark:text-night-muted hidden sm:inline">Clique para expandir o passo a passo</span>
+                        </div>
+
+                        <!-- Accordion 1: Isolação e Sequência Reversa de Normalização (Flex-Test) -->
+                        <details class="group rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm overflow-hidden avoid-break">
+                            <summary class="list-none cursor-pointer p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-paper-surface/60 dark:hover:bg-white/[0.03] transition-colors [&::-webkit-details-marker]:hidden">
+                                <div>
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Manobra Crítica • Chave de Aferição (Flex-Test)</span>
+                                    <h3 class="!mt-0.5 !mb-1 text-sm sm:text-base font-serif text-paper-ink dark:text-night-ink">Procedimento Ponta a Ponta — Isolação e Sequência Reversa de Normalização de IED (Flex-Test)</h3>
+                                    <p class="text-xs text-paper-muted dark:text-night-muted !mb-0 leading-relaxed">Pré-requisitos, isolação em 4 passos com verificação instrumental nos bornes e sequência reversa obrigatória para evitar disparo indevido.</p>
+                                </div>
+                                <span class="shrink-0 mt-1 w-7 h-7 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180 no-print" aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </summary>
+                            <div class="px-4 sm:px-6 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-5 text-sm leading-relaxed">
+                                <!-- Pré-requisitos -->
+                                <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper-surface/60 dark:bg-night/40 space-y-2">
+                                    <div class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Fase 0 • Pré-Requisitos Obrigatórios</div>
+                                    <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm !my-0">
+                                        <li><strong>Autorização formal do COS (<span class="tech-tag">N3</span>):</strong> obter liberação para isolação do IED específico com documento/ordem de serviço ativa.</li>
+                                        <li><strong>Confirmação de proteção redundante operativa:</strong> validar na IHM e no painel que a proteção complementar (principal ou alternada) está <em>em serviço, sem falhas e sem alarmes de bloqueio</em>.</li>
+                                        <li><strong>Ciência de alarmes previstos:</strong> alinhar com o COS os alarmes que subirão durante a manobra (ex.: <span class="tech-tag">FALHA VT / 60</span>, <span class="tech-tag">IED EM TESTE</span>, <span class="tech-tag">TRIP ISOLADO</span>) e conferir o diagrama trifilar para identificar cada lâmina da <span class="tech-tag">Flex-Test</span>.</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Fase 1: Isolação em 4 passos + verificação instrumental -->
+                                <div>
+                                    <div class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold mb-2.5">Fase 1 • Isolação em 4 Passos + Verificação Instrumental</div>
+                                    <ol class="space-y-2.5 list-none !pl-0 !my-0">
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                            <div><strong>Isolar disparos e partidas (<span class="tech-tag">TRIP / 94 / 86 / 50BF</span>):</strong> abrir primeiro todas as lâminas de saída de disparo e envio de teleproteção/transferência de disparo. Isso blinda o disjuntor contra atuação indevida durante o manuseio das grandezas analógicas.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                            <div><strong>Curto-circuitar os secundários de corrente (<span class="tech-tag">TC</span>):</strong> fechar os contatos/lâminas de curto-circuito do TC na <span class="tech-tag">Flex-Test</span> (fases <span class="tech-tag">IA</span>, <span class="tech-tag">IB</span>, <span class="tech-tag">IC</span> e neutro <span class="tech-tag">IN</span>) no lado do campo antes de qualquer abertura.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                            <div><strong>Isolar as correntes do IED:</strong> somente com o curto no TC confirmado, abrir as lâminas de corrente que vão às bobinas internas do relé.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                            <div><strong>Isolar as tensões (<span class="tech-tag">TP</span>):</strong> abrir as lâminas de tensão (<span class="tech-tag">VA</span>, <span class="tech-tag">VB</span>, <span class="tech-tag">VC</span>, <span class="tech-tag">VX</span>) na <span class="tech-tag">Flex-Test</span> — sem curto-circuitar o TP.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                            <div><strong>Verificação instrumental nos bornes:</strong> com alicate amperímetro no lado do curto do TC, confirmar corrente circulando pelo curto (curto efetivo); no lado do IED, medir com multímetro/alicate e conferir na IHM (<span class="tech-tag">N1</span>) <strong>ausência total de tensão (<span class="tech-tag">0 V</span>) e corrente (<span class="tech-tag">0 A</span>)</strong> antes de iniciar ensaios ou manutenção.</div>
+                                        </li>
+                                    </ol>
+                                </div>
+
+                                <!-- Fase 2: Sequência Reversa de Normalização (CRÍTICA) -->
+                                <div class="p-4 rounded-xl border-l-4 border-red-600 bg-red-50/75 dark:bg-red-950/30 space-y-3">
+                                    <div class="font-mono text-[11px] uppercase tracking-wider text-red-700 dark:text-red-400 font-bold">Fase 2 • Sequência Reversa de Normalização (Crítica)</div>
+                                    <ol class="space-y-2.5 list-none !pl-0 !my-0 text-paper-ink dark:text-night-ink">
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-bold text-red-700 dark:text-red-300 bg-white/80 dark:bg-night-surface/80 border border-red-500/30 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                            <div><strong>Manter o <span class="tech-tag">TRIP</span> isolado:</strong> conferir visualmente que todas as lâminas de disparo continuam abertas e que o relé saiu do modo de teste/simulação com o ajuste operativo correto carregado.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-bold text-red-700 dark:text-red-300 bg-white/80 dark:bg-night-surface/80 border border-red-500/30 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                            <div><strong>Normalizar tensão (<span class="tech-tag">TP</span>):</strong> fechar primeiro as lâminas de tensão (<span class="tech-tag">VA</span>, <span class="tech-tag">VB</span>, <span class="tech-tag">VC</span>, <span class="tech-tag">VX</span>) para restabelecer a referência de polarização e eliminar bloqueios/alarmes de perda de tensão (<span class="tech-tag">60/VTFF</span>).</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-bold text-red-700 dark:text-red-300 bg-white/80 dark:bg-night-surface/80 border border-red-500/30 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                            <div><strong>Reconectar corrente e <em>só então</em> retirar o curto do <span class="tech-tag">TC</span>:</strong> fechar primeiro as lâminas de corrente rumo ao IED (criando o caminho paralelo pelas bobinas) e <strong>somente depois</strong> abrir as lâminas de curto-circuito do TC — garantindo que o secundário do TC nunca fique aberto.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-bold text-red-700 dark:text-red-300 bg-white/80 dark:bg-night-surface/80 border border-red-500/30 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                            <div><strong>Validar medições e ausência de partida/TRIP na IHM (<span class="tech-tag">N1</span>):</strong> conferir módulos e ângulos fasoriais trifásicos (sequência de fases, corrente diferencial/residual compatível com a carga real) e certificar-se de que <strong>não há nenhuma função em partida (<span class="tech-tag">PICKUP</span>) ou <span class="tech-tag">TRIP</span> ativo</strong>.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-bold text-red-700 dark:text-red-300 bg-white/80 dark:bg-night-surface/80 border border-red-500/30 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">5</span>
+                                            <div><strong>Fechar a <span class="tech-tag">Flex-Test</span> de disparo:</strong> com a proteção estável e validada, fechar as lâminas de disparo (<span class="tech-tag">94</span>/<span class="tech-tag">86</span>/teleproteção) e reinstalar a tampa protetora da chave.</div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <span class="font-mono text-xs font-bold text-red-700 dark:text-red-300 bg-white/80 dark:bg-night-surface/80 border border-red-500/30 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">6</span>
+                                            <div><strong>Confirmar limpeza em <span class="tech-tag">N2/N3</span> e devolver ao COS:</strong> conferir ausência de alarmes pendentes e coerência das medições no supervisório local (<span class="tech-tag">N2</span>) e no SCADA do COS (<span class="tech-tag">N3</span>), formalizando a devolução do IED à operação.</div>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Accordion 2: Atendimento ao Alarme de Mini Disjuntor Tripolar do TP (DJ3) -->
+                        <details class="group rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm overflow-hidden avoid-break">
+                            <summary class="list-none cursor-pointer p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-paper-surface/60 dark:hover:bg-white/[0.03] transition-colors [&::-webkit-details-marker]:hidden">
+                                <div>
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Circuito de Tensão no Pátio • Mini DJ Tripolar</span>
+                                    <h3 class="!mt-0.5 !mb-1 text-sm sm:text-base font-serif text-paper-ink dark:text-night-ink">Procedimento Ponta a Ponta — Atendimento ao Alarme de Mini Disjuntor Tripolar do TP (DJ3)</h3>
+                                    <p class="text-xs text-paper-muted dark:text-night-muted !mb-0 leading-relaxed">Avaliação de risco para funções dependentes de tensão, medição prévia contra curto à jusante, inspeção no pátio e religamento seguro de DJ3.</p>
+                                </div>
+                                <span class="shrink-0 mt-1 w-7 h-7 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180 no-print" aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </summary>
+                            <div class="px-4 sm:px-6 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-4 text-sm leading-relaxed">
+                                <ol class="space-y-3 list-none !pl-0 !my-0">
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Triagem imediata de risco (<span class="tech-tag">27</span>, <span class="tech-tag">21</span>, <span class="tech-tag">67</span> e <span class="tech-tag">25</span>):</strong>
+                                            ao receber o alarme <span class="tech-tag">MINI DJ DESLIGADO</span> (<span class="tech-tag">DJ3</span>) em <span class="tech-tag">N3/N2</span>, identificar imediatamente quais IEDs perderam referência de tensão secundária (<span class="tech-tag">VA/VB/VC</span>) e avaliar se a supervisão de perda de potencial (<span class="tech-tag">60 / VTFF</span>) bloqueou corretamente funções direcionais/distância (<span class="tech-tag">21/67</span>) ou se há risco de atuação indevida por subtensão (<span class="tech-tag">27</span>) ou impedimento de fechamento por perda de sincronismo (<span class="tech-tag">25</span>).
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Isolação preventiva de <span class="tech-tag">TRIP</span> (se necessário):</strong>
+                                            caso algum relé afetado não possua bloqueio automático por falha de TP ou apresente risco de disparo indevido durante o restabelecimento da tensão, coordenar com o COS a isolação preventiva das lâminas de disparo (<span class="tech-tag">Flex-Test</span>) daquele IED — mantendo a proteção redundante operativa.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Inspeção em campo na caixa do TP (<span class="tech-tag">N0</span>):</strong>
+                                            no painel comum de pátio / caixa de agrupamento dos TPs, confirmar se <span class="tech-tag">DJ3</span> abriu por atuação térmica/magnética (desarme real) ou por acionamento acidental/falha do contato auxiliar <span class="tech-tag">NF</span>; verificar sinais de umidade, oxidação, aquecimento, cheiro de isolação queimada ou cabos soltos.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Medição de curto à jusante nos bornes antes de religar:</strong>
+                                            com <span class="tech-tag">DJ3</span> aberto, medir a tensão a montante (confirmando secundário do TP íntegro) e, nos bornes de saída <strong>à jusante de <span class="tech-tag">DJ3</span></strong>, verificar com multímetro em continuidade/resistência entre fases (<span class="tech-tag">ØA–ØB–ØC</span>) e fases-neutro/terra se não há curto-circuito persistente no cabeamento rumo à casa de comando. <em>Nunca religar sobre curto sem investigar.</em>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">5</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Religamento seguro de <span class="tech-tag">DJ3</span> e confirmação de tensões:</strong>
+                                            com ausência de curto confirmada e autorização do COS, fechar <span class="tech-tag">DJ3</span>, observar que ele permanece armado sem desarme imediato e medir as tensões trifásicas equilibradas à jusante. Se houver novo desarme, manter aberto e escalar para manutenção corretiva de cabeamento/carga do TP.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="font-mono text-xs font-semibold text-accent dark:text-orange-400 bg-accent-soft dark:bg-accent-darkSoft border border-accent/20 dark:border-orange-400/25 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">6</span>
+                                        <div>
+                                            <strong class="text-paper-ink dark:text-night-ink">Normalização completa (<span class="tech-tag">N1 → N2 → N3</span>):</strong>
+                                            na sala de comando (<span class="tech-tag">N1</span>), validar módulos e ângulos de <span class="tech-tag">VA/VB/VC/VX</span> nos IEDs, confirmar desaparecimento do alarme <span class="tech-tag">MINI DJ DESLIGADO</span> e de <span class="tech-tag">60/VTFF</span>, normalizar eventual <span class="tech-tag">Flex-Test</span> de disparo previamente isolado e confirmar a normalização em <span class="tech-tag">N2</span> e junto ao COS (<span class="tech-tag">N3</span>).
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
+                        </details>
+
+                        <!-- Bloco Compacto: Vídeos de Referência (Flex-Test e Ensaio de Relés) -->
+                        <aside class="rounded-2xl border border-paper-border dark:border-night-border bg-paper-surface/55 dark:bg-night-surface/50 p-4 sm:p-5 avoid-break">
+                            <div class="mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Acervo Audiovisual • Referência Externa</span>
+                                <h3 class="!mt-0.5 !mb-0 text-sm sm:text-base font-serif text-paper-ink dark:text-night-ink">Vídeos de Referência (Flex-Test e Ensaio de Relés)</h3>
+                            </div>
+                            <div class="grid gap-2.5 sm:grid-cols-2">
+                                <a href="https://www.youtube.com/watch?v=z0Ahtj8DWXM" target="_blank" rel="noopener" class="group flex items-start gap-3 p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 hover:border-accent/50 dark:hover:border-orange-400/50 transition-colors no-underline">
+                                    <span class="shrink-0 mt-0.5 w-7 h-7 rounded-lg bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-orange-400 flex items-center justify-center font-mono text-xs font-bold" aria-hidden="true">▶</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs sm:text-sm font-semibold text-paper-ink dark:text-night-ink group-hover:text-accent dark:group-hover:text-orange-400 transition-colors leading-snug">Passo a Passo para Testar Relés</div>
+                                        <div class="text-[11px] font-mono text-paper-muted dark:text-night-muted mt-0.5">Mesh Engenharia • YouTube ↗</div>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/watch?v=VVWgUjcZwPI" target="_blank" rel="noopener" class="group flex items-start gap-3 p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 hover:border-accent/50 dark:hover:border-orange-400/50 transition-colors no-underline">
+                                    <span class="shrink-0 mt-0.5 w-7 h-7 rounded-lg bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-orange-400 flex items-center justify-center font-mono text-xs font-bold" aria-hidden="true">▶</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs sm:text-sm font-semibold text-paper-ink dark:text-night-ink group-hover:text-accent dark:group-hover:text-orange-400 transition-colors leading-snug">ABB Smart Test Switch — Correct Way To Test Relay</div>
+                                        <div class="text-[11px] font-mono text-paper-muted dark:text-night-muted mt-0.5">YouTube ↗</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </aside>
+                    </section>
                 </article>
 
                 <!-- =========================================================
@@ -1563,10 +1969,42 @@
                         <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> a variável auxiliar nasce como saída de uma lógica (à esquerda) e é usada como entrada em outra (à direita), geralmente em outra página do mesmo diagrama. Ela só serve para organizar o desenho: não é um sinal físico. Mude as condições e veja o valor passar de uma página para a outra.</figcaption>
                         
                     </figure>
-<h2 id="c5-io">Variáveis de Entrada e Saída</h2>
+<h2 id="c5-io">Variáveis de Entrada e Saída (e o que significam EP, OP, VI, VO, CO)</h2>
                     <p>
-                        Cada página lógica identifica o IED onde a lógica reside, os códigos de identificação, origem e destino das variáveis. Veja no diagrama abaixo a estrutura real de uma folha lógica (<strong>Pág. 60</strong>) e, em seguida, como rastrear cada tipo de sinal entre documentos:
+                        Cada página lógica mostra o IED onde a lógica roda e usa siglas do fabricante/projeto para identificar cada tipo de sinal. Antes de ver as folhas reais (<strong>Págs. 60 a 70</strong>), consulte este guia rápido dos códigos que aparecem nos desenhos:
                     </p>
+
+                    <div class="my-6 p-5 rounded-2xl border border-accent/30 bg-accent-soft/60 dark:bg-accent-darkSoft/50 space-y-3 avoid-break">
+                        <div class="font-mono text-xs uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">
+                            🔑 Dicionário rápido das siglas nos diagramas reais (EP, OP, VI, VO, CO, GO)
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+                            <div class="p-3 rounded-xl bg-white/85 dark:bg-night-surface/90 border border-paper-border dark:border-night-border">
+                                <span class="tech-tag">EP-1</span> <span class="tech-tag">EP-18</span> <span class="tech-tag">EP-19</span>
+                                <p class="mt-1.5 text-paper-muted dark:text-night-muted !mb-0">
+                                    <strong>EP = Entrada Programável / Ponto de Comando:</strong> comandos ou chaves virtuais no IED de controle (<code class="font-mono">UAC1</code>) que <strong>não vêm de fios físicos</strong>. Ex.: <code class="font-mono">EP-1</code> é a chave Local/Remoto na tela do IED; <code class="font-mono">EP-18</code> é o botão Fechar na IHM local; <code class="font-mono">EP-19</code> é o comando Fechar vindo da rede (Supervisório/COS).
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/85 dark:bg-night-surface/90 border border-paper-border dark:border-night-border">
+                                <span class="tech-tag">PH DIST. Z1 OP</span> <span class="tech-tag">PKP vs OP</span>
+                                <p class="mt-1.5 text-paper-muted dark:text-night-muted !mb-0">
+                                    <strong>OP = <em>Operate</em> (Operou / Deu TRIP):</strong> sufixo do manual do relé GE (<code class="font-mono">D60</code>) indicando que a função de proteção <strong>disparou</strong> (diferente de <code class="font-mono">PKP</code> = <em>Pickup</em>, que é só a partida). Ex.: <code class="font-mono">PH DIST. Z1 OP</code> = distância de fase Zona 1 operou.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/85 dark:bg-night-surface/90 border border-paper-border dark:border-night-border">
+                                <span class="tech-tag">VI-0026.16</span> <span class="tech-tag">VO10</span>
+                                <p class="mt-1.5 text-paper-muted dark:text-night-muted !mb-0">
+                                    <strong>VI (Variável Interna) / VO (<em>Virtual Output</em>):</strong> variáveis auxiliares criadas dentro do software lógico para ligar uma página à outra ou enviar alarme à rede do supervisório.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/85 dark:bg-night-surface/90 border border-paper-border dark:border-night-border">
+                                <span class="tech-tag">1BI1 / DI</span> <span class="tech-tag">CO17 / BO</span> <span class="tech-tag">GO-01</span>
+                                <p class="mt-1.5 text-paper-muted dark:text-night-muted !mb-0">
+                                    <strong>BI/DI:</strong> entrada física com fio nos bornes. <strong>CO/BO:</strong> contato físico de saída que fecha (ex.: <code class="font-mono">CO17</code> aciona o relé 94). <strong>GO:</strong> mensagem GOOSE via rede IEC 61850 entre IEDs.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- Diagrama Interativo da Página 60: Entradas e Saídas (UAC1 - ESTADOS SECCIONADORAS) -->
                     <figure class="my-7 p-4 sm:p-5 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm avoid-break">
@@ -2176,7 +2614,7 @@
                         </div>
 
                         <figcaption class="mt-2 pt-3 border-t border-paper-border dark:border-night-border text-xs text-red-700 dark:text-red-400 leading-relaxed">
-                            <strong>Atenção (Pág. 63):</strong> A origem dos comandos <strong>não é apresentada nos diagramas lógicos</strong> (coluna Folha Nº com traço <code class="font-mono">-</code>). Para comandos em Nível 2 ou superior, consulte as <em>listas de pontos/endereçamento</em>; comandos em Nível 1 são intrínsecos à IHM do IED.
+                            <strong>Como ler os códigos EP nesta página (Pág. 63):</strong> <code class="font-mono">EP-1</code> é a chave Local/Remoto do IED (em <code class="font-mono">1 = LOCAL</code> ela libera a porta E de cima para o comando da tela <code class="font-mono">EP-18</code>; em <code class="font-mono">0 = REMOTO</code> a bolinha inversora libera a porta E de baixo para o comando do supervisório <code class="font-mono">EP-19</code>). O traço <code class="font-mono">-</code> em Folha Nº indica que comandos não vêm de outra folha lógica: Nível 1 nasce na IHM e Nível 2/3 está na <em>lista de pontos</em>.
                         </figcaption>
                     </figure>
 
@@ -2295,7 +2733,7 @@
                         </div>
 
                         <figcaption class="mt-2 pt-3 border-t border-paper-border dark:border-night-border text-xs text-paper-muted dark:text-night-muted leading-relaxed">
-                            Os sinais de <strong>TRIP</strong> (como distância Zona 1 fase/neutro e POTT híbrido) são gerados por lógicas intrínsecas do relé; o diagrama lógico referencia o <strong>manual do fabricante</strong> (<code class="font-mono">GEK-113.617</code>) e mapeia a saída para o registrador de perturbações (RDP).
+                            <strong>O que significa OP aqui (Pág. 64):</strong> no relé GE D60 (manual <code class="font-mono">GEK-113.617</code>), o sufixo <code class="font-mono">OP</code> significa <strong>Operate (função operou / emitiu TRIP)</strong> — por exemplo, <code class="font-mono">PH DIST. Z1 OP</code> é o disparo da proteção de distância de fase Zona 1. Esses sinais nascem prontos dentro do firmware do relé e saem pelos pontos <code class="font-mono">GGIO1/INDxx</code> rumo ao Registrador de Perturbações (RDP).
                         </figcaption>
                     </figure>
 
@@ -2841,10 +3279,13 @@
                         </p>
                     </header>
 
-                    <h2 id="c6-status">Consistência de Status de Equipamentos</h2>
+                    <h2 id="c6-status">Consistência de Status: o que é o “(C)” e por que esperar 30 s?</h2>
                     <p>
-                        Para evitar decisões baseadas em falha de contato ou fiação, toda lógica dependente de posição utiliza o <strong>status consistido</strong>, aplicando temporização de <em>pickup</em> para evitar alarmes espúrios durante manobras:
+                        Um IED nunca confia em um único contato isolado para saber se uma chave ou disjuntor está aberto ou fechado — ele cruza os <strong>dois contatos ao mesmo tempo</strong> (<em>Contato Aberto</em> e <em>Contato Fechado</em>). Quando um diz <span class="tech-tag">1</span> e o outro confirma <span class="tech-tag">0</span>, temos o <strong>status consistido <span class="tech-tag">(C)</span></strong>:
                     </p>
+                    <div class="my-4 p-4 rounded-xl border border-accent/25 bg-accent-soft/50 dark:bg-accent-darkSoft/40 text-xs sm:text-sm leading-relaxed text-paper-ink dark:text-night-ink">
+                        <strong>⏱️ Por que existe o temporizador de 30 s antes do alarme “Indefinida”?</strong> Enquanto o motor da seccionadora está girando (o que leva uns 10 a 15 segundos), a lâmina está no meio do caminho: nem aberta (<span class="tech-tag">0</span>), nem fechada (<span class="tech-tag">0</span>). O temporizador de <strong>30 s</strong> espera a viagem terminar em silêncio — e só dispara <strong>Indefinida (C)</strong> se a chave travar no meio do caminho ou se um cabo romper!
+                    </div>
 
                     <div class="my-6 overflow-x-auto rounded-xl border border-paper-border dark:border-night-border">
                         <table class="w-full text-left border-collapse text-sm">
@@ -2901,10 +3342,32 @@
                         </figcaption>
                     </figure>
 
-                    <h2 id="c6-manobras">Lógicas de Seccionadora, Disjuntor e Rearme</h2>
+                    <h2 id="c6-manobras">Como funciona qualquer comando por dentro (Os 5 Porteiros em Série)</h2>
                     <p>
-                        Em todas as manobras, a lógica permite comando em <strong>Nível 1 (IHM)</strong> apenas se a chave do IED estiver em <em>Local</em>, e em <strong>Nível 2+</strong> apenas se estiver em <em>Remoto</em>. O comando é retido por um temporizador de pulso fixo e resetado ao concluir ou falhar:
+                        Os diagramas das páginas 72 a 83 parecem grandes, mas <strong>todos seguem exatamente a mesma receita de 5 etapas em fila</strong>:
                     </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 my-5 text-xs">
+                        <div class="p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/75 dark:bg-night-surface/70">
+                            <span class="font-mono font-bold text-accent dark:text-orange-400">1. Chave do IED</span>
+                            <p class="mt-1 text-paper-muted dark:text-night-muted !mb-0">Em <strong>Local</strong> aceita botão da IHM (<code class="font-mono">EP</code> local); em <strong>Remoto</strong> aceita Supervisório/COS.</p>
+                        </div>
+                        <div class="p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/75 dark:bg-night-surface/70">
+                            <span class="font-mono font-bold text-accent dark:text-orange-400">2. Posição atual</span>
+                            <p class="mt-1 text-paper-muted dark:text-night-muted !mb-0">Só manda <em>Fechar</em> se estiver <strong>Aberta (C)</strong>; manda <em>Abrir</em> se estiver <strong>Fechada</strong> ou <strong>Indefinida</strong>.</p>
+                        </div>
+                        <div class="p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/75 dark:bg-night-surface/70">
+                            <span class="font-mono font-bold text-accent dark:text-orange-400">3. Permissão</span>
+                            <p class="mt-1 text-paper-muted dark:text-night-muted !mb-0">Intertravamentos OK (ex.: pátio em remoto, sem carga, sem defeito, sincronismo OK).</p>
+                        </div>
+                        <div class="p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/75 dark:bg-night-surface/70">
+                            <span class="font-mono font-bold text-accent dark:text-orange-400">4. Selo + Pulso</span>
+                            <p class="mt-1 text-paper-muted dark:text-night-muted !mb-0">Um Flip-Flop segura seu clique rápido e manda um pulso firme (<code class="font-mono">5 s</code> ou <code class="font-mono">1 s</code>) para a saída BO.</p>
+                        </div>
+                        <div class="p-3 rounded-xl border border-paper-border dark:border-night-border bg-white/75 dark:bg-night-surface/70">
+                            <span class="font-mono font-bold text-accent dark:text-orange-400">5. Fiscal de Tempo</span>
+                            <p class="mt-1 text-paper-muted dark:text-night-muted !mb-0">Se não mudar de posição em <code class="font-mono">30 s</code> (secc.) ou <code class="font-mono">500 ms</code> (DJ), corta o selo e alarma <strong>Falha de Comando</strong>.</p>
+                        </div>
+                    </div>
 
                     <div class="my-7 overflow-x-auto rounded-xl border border-paper-border dark:border-night-border">
                         <table class="w-full text-left border-collapse text-sm">
@@ -2962,12 +3425,87 @@
                             <svg id="svg-fig72" viewBox="0 0 900 540" class="w-full min-w-[880px] h-auto select-none text-paper-ink dark:text-night-ink" role="group" aria-label="Lógica de comando da seccionadora 89-101 com três faixas: comando de fechamento, comando de abertura e intertravamento"></svg>
                         </div>
                         <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed">
-                            <strong>Como usar:</strong> com a chave do IED em 0 (remoto), toque em "FECHAR (REMOTO)". O comando só passa com a seccionadora aberta e o intertravamento liberado (43LR em remoto e manobra sem carga). O selo segura a ordem, o pulso de 5 s vai para a binária de saída e, se a posição não mudar em 30 s, sai a <em>falha de comando</em>. Desmarque "equipamento responde" para ver a falha. Com a chave do IED em 1 (local), só os comandos da IHM valem.
+                            <strong>Roteiro rápido de 3 testes neste diagrama:</strong> <strong>(1) Manobra normal:</strong> clique em <code class="font-mono">FECHAR (REMOTO)</code> e veja o selo ligar, o pulso de 5 s acionar a saída e a chave passar para Fechada. <strong>(2) Motor travado (Falha de Comando):</strong> desmarque <em>"equipamento responde"</em> lá em cima, clique em <code class="font-mono">ABRIR (REMOTO)</code> + <em>"⏩ Acelerar ×10"</em>: após 30 s sem resposta, o fiscal dispara <strong>FALHA DE COMANDO</strong> e derruba o selo. <strong>(3) Bloqueio por carga:</strong> mude <code class="font-mono">DJ 52-10 ABERTO</code> para <code class="font-mono">0</code> na faixa inferior e veja a permissão cair na hora.
                         </figcaption>
                         <div class="mt-3 p-3 rounded-lg border border-amber-500/35 bg-amber-50/75 dark:bg-amber-950/30 text-xs leading-relaxed">
                             <strong class="font-mono uppercase tracking-wider text-amber-800 dark:text-amber-400">Nota de revisão:</strong> na pág. 73 o rótulo diz que o selo do comando de <em>fechar</em> é resetado com a seccionadora "aberta". No desenho da pág. 72, porém, o R do fechamento vem da falha de comando e da posição <em>fechada (C)</em>, que é o que faz sentido: a ordem cai quando a manobra termina. A figura segue o desenho.
                         </div>
                     </figure>
+
+<!-- Procedimento Operacional Ponta a Ponta: Seccionadora 89-R3 / 89-101 -->
+                    <details class="group my-6 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm avoid-break">
+                        <summary class="list-none cursor-pointer select-none flex items-center justify-between gap-4 p-4 sm:p-5">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold block">Procedimento Ponta a Ponta • Seccionadora (89-R3 / 89-101)</span>
+                                <span class="font-serif text-base sm:text-lg font-semibold leading-snug block mt-0.5">Status Indefinido (89-R3) e Falha de Comando 30 s da Seccionadora (89-101)</span>
+                            </div>
+                            <span class="shrink-0 w-8 h-8 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="px-4 sm:px-5 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-3 text-sm leading-relaxed">
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">1. DETECÇÃO E ALARME • COS (N3)</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    O COS recebe o alarme de <strong>Status Indefinido</strong> (após <span class="tech-tag">30 s</span> com entradas <span class="tech-tag">0/0</span> ou <span class="tech-tag">1/1</span> na <span class="tech-tag">89-R3</span>) ou de <strong>Falha de Comando</strong> (após <span class="tech-tag">30 s</span> sem confirmação de posição na <span class="tech-tag">89-101</span>). Interromper novas tentativas repetitivas de manobra remota até triagem inicial.
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">2. TRIAGEM • SUPERVISÓRIO LOCAL (N2) E SOE</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Consultar a sequência de eventos (<span class="tech-tag">SOE</span>) para distinguir: <strong>(a)</strong> ocorreu <em>durante uma manobra</em> (forte indício de travamento mecânico, falha de motorização, térmico ou fim de curso não atingido) ou <strong>(b)</strong> ocorreu de forma <em>espontânea</em> (indício de falha de contato auxiliar, rompimento de cabo, perda de Vcc de sinalização ou falha de entrada binária).
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">3. CHECAGEM NA SALA DE RELÉS • IED (N1)</div>
+                                <ul class="list-disc pl-5 space-y-1 text-paper-muted dark:text-night-muted !mb-0">
+                                    <li>Confirmar posição da chave seletora <span class="tech-tag">43LR</span> (Remoto/Local) e o estado das entradas de posição Aberta/Fechada e saídas consistidas <span class="tech-tag">(C)</span> no IED.</li>
+                                    <li>Verificar os <strong>intertravamentos de carga e permissão</strong>: confirmar <span class="tech-tag">DJ 52-10</span> aberto consistido (ou <span class="tech-tag">BF</span> atuada conforme lógica do vão), ausência de defeito geral e ausência de discordância de polos.</li>
+                                    <li>Em falha de comando, monitorar o acionamento da saída binária <span class="tech-tag">BO</span> durante um comando controlado (ou teste de saída), medindo o <strong>pulso de 5 s</strong> nos bornes de saída do IED para separar falha lógica/IED de falha no comando de pátio.</li>
+                                </ul>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">4. INSPEÇÃO EM PÁTIO • EQUIPAMENTO (N0)</div>
+                                <ul class="list-disc pl-5 space-y-1 text-paper-muted dark:text-night-muted !mb-0">
+                                    <li>Inspecionar visualmente os três polos: verificar se há <strong>lâminas a meio curso</strong> ou desalinhamento/discordância entre fases.</li>
+                                    <li>Na caixa de comando motorizado, checar alimentação <strong>CA/CC do motor</strong>, estado do disjuntor/relé térmico do motor, contatoras de abertura/fechamento, seletora local do mecanismo e <strong>chaves fim de curso</strong> / contatos auxiliares de sinalização.</li>
+                                </ul>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">5. CORREÇÃO, CONFIRMAÇÃO E DEVOLUÇÃO AO COS</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Corrigir a anomalia (rearme de alimentação/térmico após descartar curto ou travamento, ajuste de fim de curso/contato auxiliar ou conclusão da manobra conforme instrução operativa, <strong>sempre sem carga</strong>). Confirmar status consistente <span class="tech-tag">(C)</span> (Aberto <span class="tech-tag">1/0</span> ou Fechado <span class="tech-tag">0/1</span>) no IED e em N2, validar desaparecimento do alarme de indefinido/falha de comando e devolver formalmente a seccionadora ao COS (N3).
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Bloco Compacto: Vídeos de Referência — Seccionadora -->
+                    <div class="my-6 p-4 sm:p-5 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 avoid-break">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold mb-2.5">
+                            ▶ Vídeos de Referência — Seccionadora em Operação
+                        </div>
+                        <ul class="space-y-2 text-sm !mb-0">
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=RVbGgnidRQ4" target="_blank" rel="noopener" class="inline-flex items-baseline gap-2 text-paper-ink dark:text-night-ink hover:text-accent dark:hover:text-orange-400 underline decoration-paper-border dark:decoration-night-border underline-offset-4 transition-colors">
+                                    <span class="font-mono text-xs text-accent dark:text-orange-400 shrink-0">[YT]</span>
+                                    <span>132kV Isolator close and open operations in the switchyard</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=fwLpAJ1vDpM" target="_blank" rel="noopener" class="inline-flex items-baseline gap-2 text-paper-ink dark:text-night-ink hover:text-accent dark:hover:text-orange-400 underline decoration-paper-border dark:decoration-night-border underline-offset-4 transition-colors">
+                                    <span class="font-mono text-xs text-accent dark:text-orange-400 shrink-0">[YT]</span>
+                                    <span>Tipos de Seccionadoras de Alta Tensão (SE em Foco)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=XFVWdJXhaSY" target="_blank" rel="noopener" class="inline-flex items-baseline gap-2 text-paper-ink dark:text-night-ink hover:text-accent dark:hover:text-orange-400 underline decoration-paper-border dark:decoration-night-border underline-offset-4 transition-colors">
+                                    <span class="font-mono text-xs text-accent dark:text-orange-400 shrink-0">[YT]</span>
+                                    <span>Chave seccionadora abre em carga? (SE em Foco)</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
 
                     <!-- Diagrama Interativo das Páginas 79 e 80: Intertravamentos de Abertura e Fechamento do DJ 52-10 -->
                     <figure id="fig-p79-intertravamento-dj" class="my-8 lg:-mx-16 xl:-mx-40 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 p-4 sm:p-6 shadow-sm avoid-break">
@@ -3037,6 +3575,121 @@
                         </div>
                     </figure>
 
+<!-- Procedimento Operacional Ponta a Ponta: Perda de SF6 -->
+                    <details class="group my-6 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm avoid-break">
+                        <summary class="list-none cursor-pointer select-none flex items-center justify-between gap-4 p-4 sm:p-5">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold block">Procedimento Ponta a Ponta • Disjuntor de Alta Tensão (SF6)</span>
+                                <span class="font-serif text-base sm:text-lg font-semibold leading-snug block mt-0.5">Perda de SF6 (1º e 2º Estágio / Bloqueio Geral VI-0025.14)</span>
+                            </div>
+                            <span class="shrink-0 w-8 h-8 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="px-4 sm:px-5 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-3 text-sm leading-relaxed">
+                            <div class="p-3.5 rounded-xl border border-amber-500/35 bg-amber-50/75 dark:bg-amber-950/30">
+                                <div class="font-mono text-xs font-semibold text-amber-800 dark:text-amber-400 mb-1">1. DETECÇÃO, TRIAGEM E CONTINGÊNCIA • COS (N3) / N2</div>
+                                <ul class="list-disc pl-5 space-y-1 text-paper-muted dark:text-night-muted !mb-0">
+                                    <li>Reconhecer o evento no <span class="tech-tag">SOE</span> e diferenciar imediatamente <strong>1º estágio</strong> (aviso de baixa densidade/pressão — programar inspeção) de <strong>2º estágio / Bloqueio Geral</strong> (<span class="tech-tag">VI-0025.14</span>), que bloqueia abertura e fechamento.</li>
+                                    <li><strong>Regra crítica:</strong> em 2º estágio ou <span class="tech-tag">VI-0025.14</span> ativo, <strong>jamais tentar manobrar o DJ</strong> (nem elétrica nem mecanicamente), pois o gás pode não suportar a extinção do arco.</li>
+                                    <li>Acionar a equipe de operação/manutenção e avaliar <strong>contingência operativa</strong> junto ao COS: caso seja necessário desenergizar o equipamento, isolar o vão através dos <strong>disjuntores adjacentes</strong> conforme instrução operativa da SE.</li>
+                                </ul>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">2. CONFERÊNCIA NA SALA DE RELÉS • IED (N1)</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Verificar no frontal/software do IED qual(is) entrada(s) digital(is) de SF6 estão em <span class="tech-tag">1</span> (fases <span class="tech-tag">ØA</span>, <span class="tech-tag">ØB</span>, <span class="tech-tag">ØC</span> ou bloqueio geral <span class="tech-tag">VI-0025.14</span>). Medir <span class="tech-tag">+125 VCC</span> diretamente nos bornes da binária correspondente para separar um erro interno de sinalização do IED de um sinal real oriundo do pátio.
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">3. INSPEÇÃO EM PÁTIO • DENSÍMETROS E CIRCUITOS (N0)</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-2">
+                                    Ler os densímetros/manômetros de SF6 fase por fase (<span class="tech-tag">ØA</span> / <span class="tech-tag">ØB</span> / <span class="tech-tag">ØC</span>):
+                                </p>
+                                <ul class="list-disc pl-5 space-y-1 text-paper-muted dark:text-night-muted !mb-0">
+                                    <li><strong>Pressão realmente baixa:</strong> manter o DJ interditado com bloqueio e etiqueta operativa, executar busca de vazamento nas conexões/vedações e realizar a reposição de gás SF6 até a faixa nominal.</li>
+                                    <li><strong>Pressão normal no manômetro:</strong> inspecionar o contato elétrico do densímetro, o relé auxiliar multiplicador (ex.: <span class="tech-tag">K12</span>, contato <span class="tech-tag">11–14</span>), réguas de bornes, cabos de interligação e alimentação Vcc do circuito de alarme/bloqueio.</li>
+                                </ul>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">4. NORMALIZAÇÃO E RETORNO À OPERAÇÃO</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Após o reparo ou reposição de gás, confirmar a entrada digital de SF6 em <span class="tech-tag">0</span> (normal) no IED, validar o desaparecimento do alarme em N2 e N3, conferir a liberação das permissões de abertura e fechamento, retirar o bloqueio/etiqueta operativa e formalizar o retorno do disjuntor à operação com o COS.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Procedimento Operacional Ponta a Ponta: Falha de Abertura DJ 52-10 e Falha de Rearme 86L -->
+                    <details class="group my-6 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm avoid-break">
+                        <summary class="list-none cursor-pointer select-none flex items-center justify-between gap-4 p-4 sm:p-5">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold block">Procedimento Ponta a Ponta • Comandos Críticos (DJ 52-10 e 86L)</span>
+                                <span class="font-serif text-base sm:text-lg font-semibold leading-snug block mt-0.5">Falha de Abertura (500 ms) do DJ 52-10 e Falha de Rearme (1 s) do 86L</span>
+                            </div>
+                            <span class="shrink-0 w-8 h-8 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="px-4 sm:px-5 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-4 text-sm leading-relaxed">
+                            <!-- Parte A: Falha de Abertura DJ 52-10 -->
+                            <div class="space-y-2.5">
+                                <div class="font-mono text-xs uppercase tracking-wider font-semibold text-accent dark:text-orange-400">
+                                    Parte A — Falha de Abertura (500 ms) do DJ 52-10
+                                </div>
+                                <ol class="list-decimal pl-5 space-y-1.5 text-paper-muted dark:text-night-muted !mb-0">
+                                    <li><strong>Detecção e Contingência de Abertura (N3/N2):</strong> após comando de abrir sem mudança de estado em <span class="tech-tag">500 ms</span>, o IED derruba o selo e alarma <strong>Falha de Comando</strong>. Em manobra de emergência ou falta ativa, aplicar imediatamente a contingência de abertura (disjuntores adjacentes / atuação da proteção de falha de disjuntor <span class="tech-tag">50BF</span>).</li>
+                                    <li><strong>Checagem Lógica e Permissões (N1):</strong> confirmar no IED que o <span class="tech-tag">DJ 52-10</span> está fechado ou indefinido, chave <span class="tech-tag">43LR</span> em Remoto e sem bloqueio de <strong>SF6 2º estágio / VI-0025.14</strong>. Verificar o acionamento da saída binária <span class="tech-tag">BO VI-0052.04</span> (pulso de <span class="tech-tag">5 s</span>).</li>
+                                    <li><strong>Circuito de Abertura e Redundância (N1/N0):</strong> inspecionar os dois circuitos independentes de abertura — <strong>Bobina 1 / Vcc 1</strong> e <strong>Bobina 2 / Vcc 2</strong> (mini disjuntores CC, supervisões de bobina, contatos auxiliares <span class="tech-tag">52a</span> e fiação até o pátio), além de eventual travamento mecânico no mecanismo do disjuntor.</li>
+                                    <li><strong>Correção e Normalização:</strong> sanar o defeito no circuito de abertura ou mecanismo, confirmar abertura efetiva com status <strong>Aberto Consistido (C)</strong> em N1/N2/N3 e devolver o vão ao COS.</li>
+                                </ol>
+                            </div>
+
+                            <div class="border-t border-paper-border/70 dark:border-night-border/70"></div>
+
+                            <!-- Parte B: Falha de Rearme 86L -->
+                            <div class="space-y-2.5">
+                                <div class="font-mono text-xs uppercase tracking-wider font-semibold text-accent dark:text-orange-400">
+                                    Parte B — Falha de Rearme (1 s) do Relé de Bloqueio 86L
+                                </div>
+                                <ol class="list-decimal pl-5 space-y-1.5 text-paper-muted dark:text-night-muted !mb-0">
+                                    <li><strong>Diagnóstico da Atuação (N3/N2/N1):</strong> ao comandar o rearme do <span class="tech-tag">86L</span> e receber <strong>Falha de Rearme</strong> (<span class="tech-tag">VI-0057.02</span>) após <span class="tech-tag">1 s</span>, consultar obrigatoriamente o <span class="tech-tag">SOE</span> e a oscilografia (<span class="tech-tag">RDP</span>) para identificar qual proteção disparou o bloqueio e confirmar que a causa primária foi tratada.</li>
+                                    <li><strong>Autorização do COS (N3):</strong> obter autorização formal do COS antes de qualquer nova tentativa de rearme (remoto ou local).</li>
+                                    <li><strong>Eliminar TRIP Mantido (N1):</strong> verificar se ainda há sinal de <span class="tech-tag">TRIP</span> ativo/retido na bobina de operação do <span class="tech-tag">86L</span> (enquanto o TRIP permanecer presente, o relé biestável não aceita rearme). Identificar e normalizar o relé/entrada que mantém o disparo.</li>
+                                    <li><strong>Checagem de Bobina de Rearme e Bandeira (N1):</strong> confirmar alimentação CC do circuito de rearme, continuidade da bobina de rearme, saída de comando do IED e posição da bandeira mecânica no frontal do <span class="tech-tag">86L</span>.</li>
+                                    <li><strong>Rearme e Liberação:</strong> executar o rearme, confirmar o retorno da bandeira e a queda da indicação de <span class="tech-tag">86L Operado</span> em N1/N2/N3, validando a liberação da permissão de fechamento do disjuntor junto ao COS.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Bloco Compacto: Vídeos de Referência — Disjuntor de Alta Tensão / SF6 -->
+                    <div class="my-6 p-4 sm:p-5 rounded-xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 avoid-break">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold mb-2.5">
+                            ▶ Vídeos de Referência — Disjuntor de Alta Tensão / SF6
+                        </div>
+                        <ul class="space-y-2 text-sm !mb-0">
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=SAKaOUD59mk" target="_blank" rel="noopener" class="inline-flex items-baseline gap-2 text-paper-ink dark:text-night-ink hover:text-accent dark:hover:text-orange-400 underline decoration-paper-border dark:decoration-night-border underline-offset-4 transition-colors">
+                                    <span class="font-mono text-xs text-accent dark:text-orange-400 shrink-0">[YT]</span>
+                                    <span>Funcionamento do Disjuntor 230 kV na prática com manobras (Universidade da Elétrica)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=fZk0FR5y0fU" target="_blank" rel="noopener" class="inline-flex items-baseline gap-2 text-paper-ink dark:text-night-ink hover:text-accent dark:hover:text-orange-400 underline decoration-paper-border dark:decoration-night-border underline-offset-4 transition-colors">
+                                    <span class="font-mono text-xs text-accent dark:text-orange-400 shrink-0">[YT]</span>
+                                    <span>220kV SF6 Circuit Breaker Operation (Electri-citi)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=TG4WwgpL45Y" target="_blank" rel="noopener" class="inline-flex items-baseline gap-2 text-paper-ink dark:text-night-ink hover:text-accent dark:hover:text-orange-400 underline decoration-paper-border dark:decoration-night-border underline-offset-4 transition-colors">
+                                    <span class="font-mono text-xs text-accent dark:text-orange-400 shrink-0">[YT]</span>
+                                    <span>Disjuntor de alta tensão — SF6 230 kV (SE em Foco)</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
                     <h2 id="c6-sincronismo">Verificação e Bloqueio de Sincronismo</h2>
                     <p>
                         O fechamento do disjuntor exige que o bloco interno de sincronismo do IED compare a tensão de ambos os polos dentro dos limites configurados de <strong>módulo, ângulo e frequência</strong> — ou que haja condição válida de ausência de tensão (linha/barra morta) ou <em>by-pass</em> autorizado.
@@ -3074,6 +3727,53 @@
                             [conhecimento geral] DL/LL = linha morta/viva e DB/LB = barra morta/viva. Os ajustes de ΔV, Δângulo e Δf são parâmetros internos do IED e não estão no curso.
                         </figcaption>
                     </figure>
+
+<!-- Procedimento Operacional Ponta a Ponta: Bloqueio de Sincronismo (Função 25) -->
+                    <details class="group my-6 rounded-2xl border border-paper-border dark:border-night-border bg-white/80 dark:bg-night-surface/70 shadow-sm avoid-break">
+                        <summary class="list-none cursor-pointer select-none flex items-center justify-between gap-4 p-4 sm:p-5">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold block">Procedimento Ponta a Ponta • Verificação de Sincronismo (Função 25)</span>
+                                <span class="font-serif text-base sm:text-lg font-semibold leading-snug block mt-0.5">Bloqueio de Sincronismo (Função 25) e By-pass Controlado</span>
+                            </div>
+                            <span class="shrink-0 w-8 h-8 rounded-lg border border-paper-border dark:border-night-border flex items-center justify-center text-accent dark:text-orange-400 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="px-4 sm:px-5 pb-5 pt-4 border-t border-paper-border/80 dark:border-night-border/80 space-y-3 text-sm leading-relaxed">
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">1. DETECÇÃO E TRIAGEM • COS (N3) / N2</div>
+                                <ul class="list-disc pl-5 space-y-1 text-paper-muted dark:text-night-muted !mb-0">
+                                    <li>Identificar o impedimento de fechamento por <strong>Bloqueio de Sincronismo</strong> ou não atendimento dos critérios da função <span class="tech-tag">25</span>.</li>
+                                    <li>Consultar o <span class="tech-tag">SOE</span> em busca de alarmes de circuito de TP (mini disjuntor aberto) ou perda de potencial (função <span class="tech-tag">60</span>).</li>
+                                    <li>Conferir os valores medidos de <strong>tensão, ângulo e frequência</strong> nos dois polos do DJ e validar a topologia de seccionadoras (<span class="tech-tag">89-L4</span>, seção <span class="tech-tag">CY</span>, <span class="tech-tag">89-101</span> e <span class="tech-tag">89-102</span>) para confirmar qual referência de tensão está selecionada.</li>
+                                </ul>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">2. VERIFICAÇÃO NA SALA DE RELÉS • IED (N1)</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Rastrear o ramo ativo na lógica de bloqueio: <span class="tech-tag">TPC-L4</span> (quando <span class="tech-tag">89-L4</span> fechada), <span class="tech-tag">TPC-Barra B</span> (quando <span class="tech-tag">89-L4</span> aberta e seção <span class="tech-tag">CY</span> fechada) e <span class="tech-tag">TPC-Barra A</span> (atua sempre). Medir as tensões secundárias diretamente nos bornes de entrada do IED (ou chave de testes) para confirmar se a tensão chega íntegra e equilibrada.
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-amber-500/35 bg-amber-50/75 dark:bg-amber-950/30">
+                                <div class="font-mono text-xs font-semibold text-amber-800 dark:text-amber-400 mb-1">3. INSPEÇÃO EM PÁTIO • MINI DISJUNTORES DE TP (N0)</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Inspecionar os mini disjuntores tripolares dos circuitos de TP na caixa de junção/pátio e nos painéis. <strong>Atenção:</strong> antes de religar qualquer mini DJ de TP desarmado, verificar a existência de curto-circuito ou falha à terra no secundário do TP para evitar novo desarme ou dano ao transformador de potencial.
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">4. CORREÇÃO OU BY-PASS / LINHA MORTA CONTROLADO</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Restabelecido o circuito de TP (ou confirmada uma condição válida de ausência de tensão — <span class="tech-tag">DLDB</span>, <span class="tech-tag">DLLB</span> ou <span class="tech-tag">LLDB</span> — ou condição de <em>by-pass</em> de sincronismo com <span class="tech-tag">89-101</span> ou <span class="tech-tag">89-102</span> aberta, <strong>exclusivamente com autorização expressa do COS</strong>), executar o comando de fechamento do disjuntor.
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-paper-border dark:border-night-border bg-paper/60 dark:bg-night/40">
+                                <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">5. FECHAMENTO E NORMALIZAÇÃO</div>
+                                <p class="text-paper-muted dark:text-night-muted !mb-0">
+                                    Confirmar fechamento consistido <span class="tech-tag">(C)</span> do disjuntor, ausência de alarmes de TP / função <span class="tech-tag">60</span> e de bloqueio da função <span class="tech-tag">25</span> em N1, N2 e N3, desfazer eventual condição de contorno/by-pass e registrar a normalização do vão com o COS.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
                 </article>
 
                 <!-- =========================================================
@@ -3164,11 +3864,29 @@
                             <script>
                             (function () {
                                 const N = {
-                                    inicio: { t: 'Alarme "Perda SF6 2º estágio" na tela. Meça +125 VCC entre os bornes A17 e A18, na parte traseira da UCD1Z. Há positivo?', o: [['Sim, há +125 VCC', 'campo'], ['Não, sem positivo', 'sinal']] },
-                                    sinal: { r: 'Provável erro de sinalização no supervisório ou na UCD1Z. A binária DI8 não está realmente operada.', a: 'Investigue o endereçamento e a lógica do sinal (UCD1Z e base do supervisório). Não mexa no disjuntor.' },
-                                    campo: { t: 'O problema é real (DI8 operada). Vá a campo: há baixa pressão de gás SF6 no disjuntor?', o: [['Sim, pressão baixa', 'gas'], ['Não, pressão normal', 'circuito']] },
-                                    gas: { r: 'Baixa pressão de SF6 confirmada.', a: 'Investigue a causa (vazamento) e corrija, por exemplo repondo o gás. Com o 2º estágio ativo, o fechamento do disjuntor fica bloqueado até normalizar.' },
-                                    circuito: { r: 'Pressão normal, mas a binária indica perda: falha no circuito ao lado.', a: 'Inspecione com cuidado: cabeamento rompido, defeito no relé K12 ou nos contatos 11–14 dele (painel do disjuntor) e ausência de positivo da fonte.' }
+                                    inicio: {
+                                        t: 'Alarme "Perda SF6 2º estágio" na tela. Meça +125 VCC entre os bornes A17 e A18, na parte traseira da UCD1Z. Há positivo?',
+                                        o: [['Sim, há +125 VCC', 'campo'], ['Não, sem positivo (0 V)', 'sinal']]
+                                    },
+                                    sinal: {
+                                        r: 'Provável erro de sinalização no supervisório ou na UCD1Z. A binária DI8 não está realmente energizada (+125 VCC ausente em A17–A18).',
+                                        a: 'Investigue o endereçamento, a configuração da entrada binária e a lógica do sinal (UCD1Z e base do supervisório). Não intervenha no disjuntor.',
+                                        p: 'Pós-correção e retorno à operação: confirme 0 V em A17–A18 e DI8 desoperada na UCD1Z, valide a saída do alarme em N1, N2 e COS, retire eventual cartão/bloqueio e libere o fechamento do DJ 52-12 pelo COS.'
+                                    },
+                                    campo: {
+                                        t: 'A binária DI8 está realmente acionada (+125 VCC em A17–A18). Vá a campo e verifique o manômetro/densímetro do DJ 52-12: há baixa pressão real de gás SF6?',
+                                        o: [['Sim, pressão baixa', 'gas'], ['Não, pressão normal', 'circuito']]
+                                    },
+                                    gas: {
+                                        r: 'Baixa pressão real de SF6 (2º estágio) confirmada em campo.',
+                                        a: 'Mantenha o disjuntor bloqueado (não tente fechar). Investigue a origem do vazamento, execute o reparo e reponha o gás SF6 até restabelecer a pressão nominal.',
+                                        p: 'Pós-correção e retorno à operação: após normalizar a pressão, remeça A17–A18 confirmando 0 V (normalização da DI8), confirme a saída do alarme em N1/N2/COS, retire cartão/bloqueio e libere o fechamento pelo COS.'
+                                    },
+                                    circuito: {
+                                        r: 'Falso acionamento da binária DI8: há +125 VCC confirmado nos bornes A17–A18, mas a pressão de SF6 em campo está normal.',
+                                        a: 'Inspecione o circuito de campo buscando acionamento indevido: contato NA do relé K12 (bornes 11–14) colado ou atuado indevidamente, contato do densímetro em curto/descalibrado ou curto para o positivo (+125 VCC) no cabeamento. Atenção: somente se a arquitetura do projeto for falha-segura com contato NF (alarme por perda de tensão), investigue abertura do circuito ou cabo rompido.',
+                                        p: 'Pós-correção e retorno à operação: corrigida a falha, remeça A17–A18 confirmando 0 V e a normalização da DI8 na UCD1Z, confirme a saída do alarme em N1/N2/COS, retire cartão/bloqueio e libere o fechamento pelo COS.'
+                                    }
                                 };
                                 const c = document.getElementById('fluxo-di8-corpo'), b = document.getElementById('fluxo-di8-reiniciar');
                                 function ir(k) {
@@ -3183,12 +3901,14 @@
                                         });
                                     } else {
                                         p.innerHTML = '<strong></strong> <span></span>'; p.children[0].textContent = 'Diagnóstico:'; p.children[1].textContent = n.r; c.appendChild(p);
-                                        const q = document.createElement('p'); q.innerHTML = '<strong></strong> <span></span>'; q.children[0].textContent = 'O que fazer:'; q.children[1].textContent = n.a; c.appendChild(q);
+                                        const q = document.createElement('p'); q.className = 'mb-2'; q.innerHTML = '<strong></strong> <span></span>'; q.children[0].textContent = 'O que fazer:'; q.children[1].textContent = n.a; c.appendChild(q);
+                                        const r = document.createElement('p'); r.className = '!mb-0 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs text-emerald-800 dark:text-emerald-400'; r.innerHTML = '<strong></strong> <span></span>'; r.children[0].textContent = 'Retorno à operação:'; r.children[1].textContent = n.p.replace(/^Pós-correção e retorno à operação:\s*/i, ''); c.appendChild(r);
                                     }
                                 }
                                 b.onclick = () => ir('inicio'); ir('inicio');
                             })();
                             </script>
+<!-- /SUBSTITUIR-FLUXO-DI8 -->
                         </div>
 
                         <!-- Passo 4 -->
@@ -3359,6 +4079,69 @@
                         <figcaption class="mt-3 pt-3 border-t border-paper-border/70 dark:border-night-border/70 text-xs opacity-75 leading-relaxed"><strong>Como usar:</strong> toque nas entradas para simular cada impedimento. Qualquer uma em 1 derruba a liberação para fechar. O cartão vermelho é um selo: "aplicar" liga e "retirar" desliga, e enquanto estiver aplicado o fechamento fica bloqueado. O 86BF8 vem por GOOSE do IED de outro agente; se ele estiver operado, peça ao dono do vão que rearme o relé de bloqueio. Dica do curso: se algum desses alarmes aparecer na tela do supervisório, siga o circuito que ativa a binária; se nenhum aparecer, o problema provavelmente não está aqui.</figcaption>
                         
                     </figure>
+<div class="trap-accordion my-8 avoid-break">
+                        <details>
+                            <summary class="text-paper-ink dark:text-night-ink">
+                                <span class="flex flex-col">
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Procedimento Ponta a Ponta • Cadeia Pós-UCD1Z</span>
+                                    <span>Se as 4 Condições Estiverem OK, mas o DJ 52-12 Ainda Não Fechar</span>
+                                </span>
+                            </summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted space-y-4">
+                                <p class="text-sm leading-relaxed !mb-0">
+                                    Quando as quatro condições lógicas de fechamento (<span class="tech-tag">DI7</span> em remoto, <span class="tech-tag">DI1/DI2</span> aberto, intertravamentos livres e <span class="tech-tag">DI67</span> sincronismo OK) estão satisfeitas e o disjuntor ainda não fecha, a investigação segue a <strong>cadeia física de saída da UCD1Z até a bobina de fechamento no pátio (N0)</strong>:
+                                </p>
+
+                                <div class="space-y-2.5">
+                                    <div class="step-card p-4 rounded-xl border border-paper-border dark:border-night-border bg-white/60 dark:bg-night-surface/50">
+                                        <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">ETAPA 01 • SAÍDA LÓGICA NA UCD1Z</div>
+                                        <p class="text-sm !mb-0 leading-relaxed">
+                                            Confirmar no monitoramento/eventos da <span class="tech-tag">UCD1Z</span> se a variável lógica de comando de fechamento <span class="tech-tag">VI-036.01</span> está sendo efetivamente gerada no instante do comando. Se não gerar mesmo com as 4 entradas OK, revisar o selo/reset da lógica e a integridade da <span class="tech-tag">UCD1Z</span>.
+                                        </p>
+                                    </div>
+
+                                    <div class="step-card p-4 rounded-xl border border-paper-border dark:border-night-border bg-white/60 dark:bg-night-surface/50">
+                                        <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">ETAPA 02 • SAÍDA BINÁRIA (BO) NOS BORNES</div>
+                                        <p class="text-sm !mb-0 leading-relaxed">
+                                            Com <span class="tech-tag">VI-036.01</span> confirmada, testar a saída binária (<span class="tech-tag">BO</span>) de fechamento nos bornes traseiros da <span class="tech-tag">UCD1Z</span>: medir a presença do pulso de <span class="tech-tag">+125 VCC</span> (ou fechamento do contato seco da BO) durante o comando. Se a lógica opera mas o contato não fecha, há defeito no cartão de saídas binárias do IED.
+                                        </p>
+                                    </div>
+
+                                    <div class="step-card p-4 rounded-xl border border-paper-border dark:border-night-border bg-white/60 dark:bg-night-surface/50">
+                                        <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">ETAPA 03 • FIAÇÃO E RÉGUAS ATÉ O PÁTIO (N0)</div>
+                                        <p class="text-sm !mb-0 leading-relaxed">
+                                            Rastrear o sinal de saída da <span class="tech-tag">UCD1Z</span> pelo diagrama funcional até o painel do disjuntor no pátio (<span class="tech-tag">N0</span>): conferir réguas de bornes, links seccionáveis ou chaves de teste eventualmente abertos, conexões frouxas e continuidade do cabeamento.
+                                        </p>
+                                    </div>
+
+                                    <div class="step-card p-4 rounded-xl border border-paper-border dark:border-night-border bg-white/60 dark:bg-night-surface/50">
+                                        <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">ETAPA 04 • CIRCUITO DE FECHAMENTO NO DJ (N0)</div>
+                                        <p class="text-sm !mb-0 leading-relaxed">
+                                            No mecanismo do <span class="tech-tag">DJ 52-12</span>, conferir na sequência: chave seletora <span class="tech-tag">43LR</span> na posição <strong>Remoto</strong>, contato auxiliar <span class="tech-tag">52b</span> efetivamente fechado (confirmando DJ aberto), mini disjuntor/alimentação CC do circuito de fechamento energizados (e mola carregada / sem bloqueio mecânico) e continuidade ôhmica da <strong>bobina de fechamento</strong> (além do circuito antibombeamento/relé <span class="tech-tag">52Y</span>, se aplicável).
+                                        </p>
+                                    </div>
+
+                                    <div class="step-card p-4 rounded-xl border border-paper-border dark:border-night-border bg-white/60 dark:bg-night-surface/50">
+                                        <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1">ETAPA 05 • CORREÇÃO E VALIDAÇÃO PELO COS</div>
+                                        <p class="text-sm !mb-0 leading-relaxed">
+                                            Sanar a falha identificada (reapertar/reparar fiação, fechar mini disjuntor, substituir contato auxiliar, bobina ou módulo de saída binária), validar a normalização sem alarmes pendentes e coordenar o comando de fechamento pelo <strong>COS</strong>.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="callout-box p-4 rounded-xl border border-emerald-600/30 bg-emerald-50/70 dark:bg-emerald-950/30">
+                                    <div class="font-mono text-xs uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-semibold mb-1">
+                                        Encerramento e Retorno à Operação
+                                    </div>
+                                    <p class="text-xs leading-relaxed text-paper-ink dark:text-night-ink !mb-0">
+                                        Antes de concluir a intervenção, devolva obrigatoriamente todas as chaves de teste e seletores Local/Remoto (<span class="tech-tag">N0</span>, <span class="tech-tag">N1</span> e <span class="tech-tag">N2</span>) para <strong>Remoto</strong>, confirme todos os alarmes normalizados, solicite o comando de fechamento pelo <strong>COS (N3)</strong> e valide a indicação <strong>Fechado (C)</strong> em todos os níveis.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+<!-- /INSERIR-CAP7-POS-UCD1Z -->
+
 <h2 id="c7-checklist">Checklist Interativo — Diagnóstico DJ 52-12</h2>
                                         <div class="my-6 p-5 rounded-xl border border-paper-border dark:border-night-border bg-paper-surface/50 dark:bg-night-surface/60 space-y-2.5">
                         <div class="pb-3 border-b border-paper-border dark:border-night-border">
@@ -3388,6 +4171,11 @@
                             <input type="checkbox" data-check-id="c1-5" class="handbook-checkbox mt-1 w-4 h-4 accent-[#9A3412] rounded cursor-pointer shrink-0">
                             <span class="flex-1"><span class="block text-sm leading-relaxed check-text"><strong>5. Sincronismo:</strong> meça DI67 em E7–E8 e confira a saída CO11 da UPD3Z, os mini disjuntores dos TPs e as tensões.</span><span class="block text-xs leading-relaxed mt-1 text-paper-muted dark:text-night-muted"><strong class="text-accent dark:text-orange-400">Se não estiver OK:</strong> inspecione cabos e o CO11; feche mini disjuntores abertos; compare tensão da barra II e de referência. Se estiver acima do ajuste, o problema é do sistema: avise o centro de operação.</span></span>
                         </label>
+<label class="flex items-start gap-3 cursor-pointer p-2 rounded-lg hover:bg-paper dark:hover:bg-night transition-colors">
+                            <input type="checkbox" data-check-id="c1-6" class="handbook-checkbox mt-1 w-4 h-4 accent-[#9A3412] rounded cursor-pointer shrink-0">
+                            <span class="flex-1"><span class="block text-sm leading-relaxed check-text"><strong>6. Encerramento e retorno à operação:</strong> confirme alarmes zerados, devolva todas as chaves N0/N1/N2 para Remoto, comande o fechamento pelo COS/N3 e confirme status Fechado (C).</span><span class="block text-xs leading-relaxed mt-1 text-paper-muted dark:text-night-muted"><strong class="text-accent dark:text-orange-400">Se não estiver OK:</strong> não encerre o atendimento se alguma chave permanecer em Local ou se houver alarme ativo; revise a cadeia pós-UCD1Z (VI-036.01, saída BO, 43LR, 52b, alimentação CC e bobina) antes de liberar o equipamento ao COS.</span></span>
+                        </label>
+<!-- /INSERIR-CAP7-CHECKLIST-ITEM6 -->
                     </div>                </article>
 
                 <!-- =========================================================
@@ -3475,7 +4263,62 @@
                             <input type="checkbox" data-check-id="c2-5" class="handbook-checkbox mt-1 w-4 h-4 accent-[#9A3412] rounded cursor-pointer shrink-0">
                             <span class="flex-1"><span class="block text-sm leading-relaxed check-text"><strong>5. Cabos até a sala de controle:</strong> faça megger nas três fases, passando pelo cubículo comum (CCR).</span><span class="block text-xs leading-relaxed mt-1 text-paper-muted dark:text-night-muted"><strong class="text-accent dark:text-orange-400">Se não estiver OK:</strong> cabo com isolação ruim: repare ou substitua. Só feche o link 85 depois de a causa estar resolvida.</span></span>
                         </label>
+<label class="flex items-start gap-3 cursor-pointer p-2 rounded-lg hover:bg-paper dark:hover:bg-night transition-colors">
+                            <input type="checkbox" data-check-id="c2-6" class="handbook-checkbox mt-1 w-4 h-4 accent-[#9A3412] rounded cursor-pointer shrink-0">
+                            <span class="flex-1"><span class="block text-sm leading-relaxed check-text"><strong>6. Gate crítico de restabelecimento do link 85:</strong> antes de fechar o link 85 (X5/QPC1-7BX), meça obrigatoriamente 0 V no lado campo do link; só então feche o link, confirme ausência de alarme/disparo em N1/N2/N3, retire a etiqueta de proteção isolada e informe ao COS o restabelecimento integral da proteção.</span><span class="block text-xs leading-relaxed mt-1 text-paper-muted dark:text-night-muted"><strong class="text-accent dark:text-orange-400">Se não estiver OK:</strong> se ainda houver tensão no lado campo do link 85, NÃO feche o link — o fechamento provocará novo disparo imediato do reator e atuação do 86. Retorne à investigação de k4, contato 4-6 e cabeamento no CCR.</span></span>
+                        </label>
+<!-- /INSERIR-CAP8-CHECKLIST-ITEM6 -->
                     </div>
+                    <div class="trap-accordion my-8 avoid-break">
+                        <details>
+                            <summary class="text-paper-ink dark:text-night-ink">
+                                <span class="flex flex-col">
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-orange-400 font-semibold">Protocolo Completo de Segurança • Cap. 08</span>
+                                    <span>Atuação Real, Autorização do link 85 e Ensaio de Megger no CCR</span>
+                                </span>
+                            </summary>
+                            <div class="trap-body text-paper-muted dark:text-night-muted space-y-4">
+                                <div class="step-card p-4 rounded-xl border border-red-500/35 bg-red-50/60 dark:bg-red-950/25">
+                                    <div class="font-mono text-xs font-semibold text-red-700 dark:text-red-400 mb-1.5">1. RAMO DE ATUAÇÃO REAL DA VÁLVULA DE ALÍVIO DE PRESSÃO</div>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm leading-relaxed !mb-0 text-paper-ink dark:text-night-ink">
+                                        <li><strong>Não abrir o <span class="tech-tag">link 85</span> nem rearmar o <span class="tech-tag">86</span>:</strong> se a inspeção visual em campo confirmar operação física da válvula (pino indicador atuado, vestígio de ejeção de óleo ou atuação do microswitch), o disparo é <strong>real</strong>.</li>
+                                        <li><strong>Isolamento e inspeção completa:</strong> manter o reator shunt desenergizado e bloqueado; verificar nível e eventuais vazamentos de óleo, pressão interna e atuação concomitante de outras proteções intrínsecas (relé de gás/Buchholz, temperatura do óleo e do enrolamento).</li>
+                                        <li><strong>Critério de liberação:</strong> o equipamento só pode ser liberado para reenergização após diagnóstico da causa interna pela engenharia/manutenção especializada, realização de ensaios pertinentes (ex.: análise físico-química/cromatográfica do óleo e ensaios elétricos) e aprovação formal junto ao COS.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-card p-4 rounded-xl border border-amber-500/35 bg-amber-50/60 dark:bg-amber-950/25">
+                                    <div class="font-mono text-xs font-semibold text-amber-800 dark:text-amber-400 mb-1.5">2. COORDENAÇÃO FORMAL COM O COS E ETIQUETAGEM AO ABRIR O LINK 85</div>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm leading-relaxed !mb-0 text-paper-ink dark:text-night-ink">
+                                        <li><strong>Autorização e registro:</strong> confirmada em campo a ausência de atuação real nas três fases, solicitar autorização formal ao <strong>COS</strong> antes de isolar o circuito e aplicar etiqueta/sinalização de <strong>proteção intrínseca temporariamente isolada</strong> no painel <span class="tech-tag">QPC1-7BX</span> (régua <span class="tech-tag">X5</span>).</li>
+                                        <li><strong>Comprovação de origem externa:</strong> com o <span class="tech-tag">link 85</span> aberto, medir com multímetro o <strong>lado campo</strong> versus o <strong>lado painel</strong> — o positivo indevido (<span class="tech-tag">+125 VCC</span>) deve permanecer apenas no lado campo, enquanto o lado painel cai para <span class="tech-tag">0 V</span>, comprovando que a origem da falha é externa ao painel e permitindo o rearme seguro do <span class="tech-tag">86</span>.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-card p-4 rounded-xl border border-paper-border dark:border-night-border bg-white/60 dark:bg-night-surface/50">
+                                    <div class="font-mono text-xs font-semibold text-accent dark:text-orange-400 mb-1.5">3. SEPARAÇÃO FASE A FASE NO CCR E CUIDADOS OBRIGATÓRIOS DO MEGGER</div>
+                                    <ol class="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed !mb-0">
+                                        <li><strong>Isolamento fase a fase no <span class="tech-tag">CCR</span>:</strong> abrir os bornes correspondentes às três fases no cubículo comum do reator (<span class="tech-tag">CCR</span>) para identificar qual fase apresenta o positivo indevido ou falha de isolação.</li>
+                                        <li><strong>Desenergização do circuito CC:</strong> desligar completamente a alimentação CC da malha em ensaio antes de qualquer desconexão ou teste de isolação.</li>
+                                        <li><strong>Desconexão de ambas as pontas do cabo:</strong> soltar os condutores nas <strong>duas extremidades</strong> (pátio/<span class="tech-tag">CCR</span> e painel de P&amp;C) para proteger IEDs, relés auxiliares (<span class="tech-tag">k4</span>, <span class="tech-tag">86</span>) e a fonte CC contra a tensão de ensaio do megôhmetro.</li>
+                                        <li><strong>Ensaio e critério de isolação:</strong> aplicar o Megger entre condutores e condutor-terra na tensão adequada ao cabo de controle (tipicamente 500 VCC ou 1000 VCC conforme especificação), verificando resistência de isolação dentro do critério mínimo aceitável; cabos degradados/úmidos devem ser reparados ou substituídos.</li>
+                                        <li><strong>Descarga obrigatória e reconexão:</strong> após cada medição, <strong>descarregar o cabo à terra</strong> para eliminar carga capacitiva residual antes de tocar nos condutores e reconectar os bornes.</li>
+                                    </ol>
+                                </div>
+
+                                <div class="callout-box p-4 rounded-xl border border-emerald-600/30 bg-emerald-50/70 dark:bg-emerald-950/30">
+                                    <div class="font-mono text-xs uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-semibold mb-1">
+                                        Verificação Obrigatória Antes de Fechar o link 85
+                                    </div>
+                                    <p class="text-xs leading-relaxed text-paper-ink dark:text-night-ink !mb-0">
+                                        Com o defeito sanado e os cabos reconectados, meça obrigatoriamente <span class="tech-tag">0 V</span> no <strong>lado campo</strong> do <span class="tech-tag">link 85</span> (<span class="tech-tag">X5</span>/<span class="tech-tag">QPC1-7BX</span>). Só então feche o link, confirme ausência de alarme ou disparo em <span class="tech-tag">N1</span>/<span class="tech-tag">N2</span>/<span class="tech-tag">N3</span>, retire a etiqueta de proteção isolada e informe ao <strong>COS</strong> o restabelecimento integral da proteção intrínseca.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+<!-- /INSERIR-CAP8-COMPLEMENTO -->
+
                     <!-- Resumo Final do Módulo -->
                     <div class="callout-box my-8 p-6 rounded-xl border border-paper-border dark:border-night-border bg-white/70 dark:bg-night-surface/60">
                         <div class="font-mono text-xs uppercase tracking-wider text-accent dark:text-orange-400 font-semibold mb-2">
@@ -5553,6 +6396,23 @@
             else { t = 'Operação normal: a corrente do TC circula pela bobina de corrente do IED.'; cor = '#16A34A'; }
             if (iso && !disp) t += ' Cuidado: isolar ou normalizar a medição de um relé de proteção pode provocar disparo. Isole os disparos antes.';
             const m = document.getElementById('tri-msg'); m.textContent = t; m.style.color = cor;
+        }
+
+        function setScenario4a(disp, curto, iso) {
+            document.getElementById('tri-disp').checked = disp;
+            document.getElementById('tri-curto').checked = curto;
+            document.getElementById('tri-iso').checked = iso;
+            updateTrifilar();
+        }
+
+        function setScenario4c(disp, curto, isoC, isoT) {
+            const set = (id, val) => { const e = document.getElementById(id); if (e) e.checked = val; };
+            set('f44-disp', disp);
+            set('f44-curto', curto);
+            set('f44-isoc', isoC);
+            set('f44-isot', isoT);
+            const e = document.getElementById('f44-curto');
+            if (e) e.dispatchEvent(new Event('change'));
         }
 
         // --- Cap. 8 (págs. 100–105): válvula de alívio de pressão do reator shunt ---
